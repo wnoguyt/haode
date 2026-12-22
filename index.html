@@ -7,27 +7,31 @@
   <title>国家开发银行助学贷款</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    :root { color-scheme: light only; }
-    body {
+    html, body {
       background: #f2f3f5;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
       color: #222;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
+      color-scheme: light only;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      display: flex; justify-content: center; min-height: 100vh;
     }
     .app-shell {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      background: #f7f8fa;
-      position: relative;
-      box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
-      overflow-x: hidden;
+      width: 100%; max-width: 430px; min-height: 100vh;
+      background: #f7f8fa; position: relative;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.08); overflow-x: hidden;
+      --brand-primary: #c91823;
+      --brand-dark: #b8141c;
+      --brand-light: #d41c24;
+      --brand-soft: #fdeceb;
+    }
+    .app-shell.theme-blue {
+      --brand-primary: #2b6de8;
+      --brand-dark: #1f56c4;
+      --brand-light: #3b82f6;
+      --brand-soft: #e8f1ff;
     }
     .page { display: none; min-height: 100vh; padding-bottom: 72px; background: #f7f8fa; }
     .page.active { display: block; }
-    .subpage { padding-bottom: 28px; background: #fff; }
+    .subpage { padding-bottom: 28px; background: #fff; min-height: 100vh; }
 
     /* 底部导航 */
     .tab-bar {
@@ -40,21 +44,15 @@
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-size: 11px; color: #666; cursor: pointer; gap: 3px;
     }
-    .tab-item.active { color: #c91823; font-weight: 600; }
+    .tab-item.active { color: var(--brand-primary); font-weight: 600; }
     .tab-item svg { width: 22px; height: 22px; }
 
     /* 首页 */
     .home-header {
-      background: #c91823;
-      color: #fff;
-      padding: 12px 16px 68px;
-      border-bottom-left-radius: 26px;
-      border-bottom-right-radius: 26px;
+      background: var(--brand-primary); color: #fff;
+      padding: 12px 16px 68px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
     }
-    .home-topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 15px; margin-bottom: 8px;
-    }
+    .home-topbar { display: flex; justify-content: space-between; align-items: center; font-size: 15px; margin-bottom: 8px; }
     .topbar-icons { display: flex; gap: 14px; align-items: center; }
     .icon-btn { background: none; border: none; color: #fff; cursor: pointer; display: inline-flex; padding: 2px; }
     .cdb-brand { display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -62,18 +60,13 @@
     .cdb-en { font-size: 8px; letter-spacing: 0.6px; opacity: 0.92; margin-top: 2px; }
 
     .home-banner {
-      margin: -50px 14px 14px;
-      border-radius: 14px;
-      height: 164px;
+      margin: -50px 14px 14px; border-radius: 14px; height: 164px;
       background: linear-gradient(135deg, #f3a683 0%, #f7d697 52%, #f4b7b2 100%);
-      position: relative;
-      overflow: hidden;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(201, 24, 35, 0.14);
+      color: #fff; box-shadow: 0 6px 16px rgba(201, 24, 35, 0.14);
     }
-    .home-banner h2 { position: relative; z-index: 1; font-size: 30px; letter-spacing: 4px; text-shadow: 0 2px 6px rgba(165, 70, 25, 0.28); }
-    .home-banner p { position: relative; z-index: 1; font-size: 16px; letter-spacing: 3px; margin-top: 6px; text-shadow: 0 1px 4px rgba(165, 70, 25, 0.22); }
+    .home-banner h2 { font-size: 30px; letter-spacing: 4px; text-shadow: 0 2px 6px rgba(165, 70, 25, 0.28); }
+    .home-banner p { font-size: 16px; letter-spacing: 3px; margin-top: 6px; text-shadow: 0 1px 4px rgba(165, 70, 25, 0.22); }
 
     .home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px; }
     .card-3 {
@@ -108,556 +101,463 @@
     .q-info .d { font-size: 12px; color: #888; }
     .q-btn { border: none; border-radius: 16px; padding: 6px 14px; color: #fff; font-size: 12px; cursor: pointer; }
 
-    /* 贷款页 */
+    /* 贷款 / 我的 / 二级页 */
     .loan-header {
-      background: linear-gradient(180deg, #b8141c 0%, #d41c24 100%);
+      background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand-light) 100%);
       color: #fff; text-align: center; padding: 20px 16px 56px;
       border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;
     }
-    .loan-header .h-title { font-size: 16px; margin-bottom: 14px; }
-    .loan-header .h-amount { font-size: 38px; font-weight: 600; letter-spacing: 0.5px; }
-    .loan-header .h-sub { font-size: 13px; opacity: 0.9; margin-top: 6px; }
-
-    .loan-shortcuts {
-      margin: -34px 12px 14px; background: #fff; border-radius: 12px; padding: 16px 8px;
-      display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-    }
-    .loan-shortcut-item { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #222; cursor: pointer; }
-    .loan-shortcut-icon {
-      width: 30px; height: 30px; border: 1.8px solid #333; border-radius: 5px;
-      display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #c81623;
-    }
+    .loan-header .h-amount { font-size: 38px; font-weight: 600; margin: 10px 0 4px; }
+    .loan-shortcuts { margin: -34px 12px 14px; background: #fff; border-radius: 12px; padding: 16px 8px; display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .loan-shortcut-item { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
     .loan-service-box { margin: 0 12px; background: #fff; border-radius: 12px; padding: 14px; }
-    .loan-service-box h3 { font-size: 16px; margin-bottom: 12px; }
-    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .service-card {
-      border-radius: 10px; padding: 14px 12px; display: flex; align-items: center;
-      justify-content: space-between; cursor: pointer; min-height: 78px;
-    }
-    .service-card .st { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
-    .service-card .sd { font-size: 11px; opacity: 0.78; }
-    .svc-icon {
-      width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center;
-      justify-content: center; color: #fff; font-size: 13px; font-weight: 700; flex-shrink: 0;
-    }
-    .sc-yellow { background: #fdf4e7; color: #b86a1f; }
-    .sc-blue { background: #eef4fc; color: #2b6cb0; }
-    .sc-green { background: #e8f8ef; color: #2e8b57; }
-    .sc-pink { background: #fdeeee; color: #c81623; }
-    .sc-sky { background: #eaf4fb; color: #2b7bb9; }
+    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .service-card { border-radius: 10px; padding: 14px 12px; cursor: pointer; background: #f7f8fa; }
 
-    /* 我的页面 */
     .mine-header {
-      background: linear-gradient(180deg, #b8141c 0%, #d41c24 100%);
-      color: #fff; padding: 20px 18px 46px; display: flex; align-items: center; gap: 14px;
+      background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand-light) 100%);
+      color: #fff; padding: 20px 18px 46px; display: flex; align-items: center; gap: 14px; font-size: 20px;
     }
-    .mine-avatar {
-      width: 52px; height: 52px; border-radius: 50%; background: #fff;
-      display: flex; align-items: center; justify-content: center; font-size: 26px;
-      border: 2px solid rgba(255, 255, 255, 0.7);
-    }
-    .mine-name { font-size: 20px; font-weight: 500; }
-    .mine-top-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: -26px 12px 12px; }
-    .mine-card-btn {
-      background: #fff; border-radius: 10px; padding: 16px 14px; display: flex; align-items: center;
-      gap: 10px; font-size: 14px; color: #333; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); cursor: pointer;
-    }
-    .mine-list { margin: 0 12px; display: flex; flex-direction: column; gap: 8px; }
-    .mine-row {
-      background: #fff; border-radius: 8px; padding: 14px 16px; display: flex;
-      align-items: center; justify-content: space-between; font-size: 14px; color: #222; cursor: pointer;
-    }
-    .mine-row-left { display: flex; align-items: center; gap: 12px; }
-    .mine-row-icon { width: 20px; text-align: center; color: #555; font-size: 15px; }
-    .mine-arrow { color: #ccc; font-size: 16px; }
-    .logout-btn { margin: 12px; background: #fff; border-radius: 8px; text-align: center; padding: 14px; font-size: 15px; color: #222; cursor: pointer; }
+    .mine-row { margin: 8px 12px; background: #fff; border: 1px solid #f0f0f0; border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; cursor: pointer; }
 
-    /* 二级页通用 */
     .sub-navbar {
       height: 48px; background: #fff; display: flex; align-items: center; justify-content: center;
       position: relative; border-bottom: 1px solid #f0f0f0; font-size: 16px; font-weight: 600;
+      position: sticky; top: 0; z-index: 20;
     }
-    .sub-navbar.blue { background: #2b54a8; color: #fff; border-bottom: none; }
-    .sub-back { position: absolute; left: 14px; font-size: 22px; cursor: pointer; line-height: 1; padding: 4px 8px; }
-    .sub-right { position: absolute; right: 14px; font-size: 18px; cursor: pointer; }
+    .sub-back { position: absolute; left: 14px; font-size: 24px; cursor: pointer; padding: 4px 8px; color: #333; font-weight: 300; }
+    .progress-card { margin: 14px 12px; background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    .tl-item { position: relative; padding: 0 0 22px 28px; border-left: 2px solid var(--brand-primary); margin-left: 8px; }
+    .tl-item:last-child { border-left-color: transparent; }
 
-    /* 贷款申请进度页 */
-    .progress-page { background: #f5f6f8; min-height: 100vh; }
-    .progress-card { margin: 14px 12px; background: #fff; border-radius: 12px; padding: 18px 18px 24px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
-    .progress-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-    .progress-badge { background: #c81623; color: #fff; font-size: 12px; padding: 4px 12px; border-radius: 14px; font-weight: 500; }
-    .progress-year { font-size: 17px; font-weight: 700; color: #222; }
-    .progress-status { background: #fdeceb; color: #c81623; font-size: 12px; padding: 4px 12px; border-radius: 14px; font-weight: 500; }
-    .timeline { position: relative; padding-left: 34px; }
-    .timeline-item { position: relative; padding-bottom: 26px; }
-    .timeline-item:last-child { padding-bottom: 4px; }
-    .timeline-item:not(:last-child)::before {
-      content: ""; position: absolute; left: -23px; top: 22px; bottom: -4px; width: 2px; background: #c81623;
+    /* 资助中心查询（图1） */
+    .center-empty-page { background: #f2f3f5; min-height: 100vh; }
+    .center-empty-box { padding-top: 24px; text-align: center; color: #333; font-size: 15px; }
+
+    /* 常见问题（图2~8 下滑模式） */
+    .faq-page { background: #fff; min-height: 100vh; }
+    .faq-body { padding: 16px 18px 44px; font-size: 14.5px; line-height: 1.78; color: #222; }
+    .faq-body h3 { font-size: 17px; font-weight: 700; color: #111; margin: 22px 0 10px; }
+    .faq-body h3:first-child { margin-top: 2px; }
+    .faq-body h4 { font-size: 15px; font-weight: 700; color: #111; margin: 14px 0 4px; }
+    .faq-body p { margin-bottom: 8px; text-align: justify; word-break: break-word; }
+    .faq-num-red { color: #d92626; font-weight: 600; }
+    .faq-highlight { background: #fff3a8; padding: 0 2px; }
+
+    /* 一键换肤（图9） */
+    .skin-page { background: #fff; min-height: 100vh; }
+    .skin-list { padding: 8px 0; }
+    .skin-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; border-bottom: 1px solid #f2f2f2; cursor: pointer;
     }
-    .timeline-dot {
-      position: absolute; left: -34px; top: 1px; width: 22px; height: 22px; border-radius: 50%;
-      background: #c81623; color: #fff; font-size: 12px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
+    .skin-left { display: flex; align-items: center; gap: 18px; }
+    .skin-preview {
+      width: 138px; height: 118px; border-radius: 6px; overflow: hidden;
+      border: 1px solid #e6e6e6; background: #fff; display: flex; flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04); flex-shrink: 0;
     }
-    .timeline-title { font-size: 16px; font-weight: 500; color: #222; line-height: 24px; }
-    .timeline-link { display: inline-block; margin-top: 4px; font-size: 14px; color: #c81623; cursor: pointer; }
-
-    /* 贷款记录页 */
-    .record-tabs { display: flex; background: #fff; border-bottom: 1px solid #eee; }
-    .record-tab { flex: 1; text-align: center; padding: 12px 0; font-size: 15px; color: #888; cursor: pointer; position: relative; }
-    .record-tab.active { color: #e02020; font-weight: 600; }
-    .record-tab.active::after { content: ""; position: absolute; bottom: 0; left: 10%; width: 80%; height: 2px; background: #e02020; }
-    .record-card { margin: 14px 12px; background: #fff; border-radius: 10px; border: 1px solid #eee; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); }
-    .record-card-head { padding: 12px 14px; border-bottom: 1px solid #f2f2f2; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-    .record-card-head::before { content: ""; width: 3px; height: 16px; background: #e02020; border-radius: 2px; }
-    .record-card-body { padding: 14px; text-align: center; }
-    .record-date { font-size: 13px; color: #333; margin-bottom: 10px; }
-    .record-amounts { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 19px; font-weight: 700; color: #e02020; margin-bottom: 16px; }
-    .record-amounts .divider { width: 1px; height: 18px; background: #ddd; }
-    .record-actions { display: flex; justify-content: center; gap: 12px; }
-    .pill-btn { border: none; border-radius: 16px; padding: 7px 16px; font-size: 13px; cursor: pointer; }
-    .pill-blue { background: #e8f1ff; color: #2b73e8; }
-    .pill-orange { background: #fdf0d8; color: #d48806; }
-
-    /* 逾期记录页 */
-    .overdue-page { background: #f5f6f8; min-height: 100vh; }
-    .overdue-banner { margin: 12px; background: #fdebec; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
-    .overdue-excl { width: 34px; height: 34px; border-radius: 50%; background: #d92626; color: #fff; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .overdue-banner .ot { color: #c81e1e; font-size: 16px; font-weight: 600; margin-bottom: 3px; }
-    .overdue-banner .od { color: #b84b4b; font-size: 12px; }
-    .overdue-card { margin: 0 12px 12px; background: #fff; border-radius: 12px; padding: 18px 16px; }
-    .overdue-center { text-align: center; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0; }
-    .overdue-label { font-size: 14px; color: #555; margin-bottom: 6px; }
-    .overdue-amount { font-size: 38px; font-weight: 700; color: #c81623; margin-bottom: 6px; }
-    .overdue-days { font-size: 15px; color: #333; }
-    .overdue-days span { color: #c81623; font-weight: 700; }
-    .kv-list { padding: 12px 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
-    .kv-row { display: flex; justify-content: space-between; align-items: center; }
-    .kv-row .k { color: #555; }
-    .kv-row .v { color: #222; font-weight: 500; }
-    .status-tag { background: #fdebec; color: #d92626; padding: 2px 10px; border-radius: 10px; font-size: 12px; }
-    .repay-main-btn { width: 100%; background: #cc1d27; color: #fff; border: none; border-radius: 24px; padding: 12px; font-size: 16px; font-weight: 600; margin: 10px 0 12px; cursor: pointer; }
-    .plan-link { text-align: center; color: #2b54a8; font-size: 14px; cursor: pointer; }
-    .overdue-info-card { margin: 0 12px 12px; background: #fff; border-radius: 12px; padding: 14px 16px; }
-    .overdue-info-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .overdue-info-title::before { content: ""; width: 3px; height: 14px; background: #2b54a8; border-radius: 2px; }
-    .overdue-bottom-nav { margin: 0 12px; background: #fff; border-radius: 12px; padding: 12px 0; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 12px; color: #555; }
-    .overdue-bottom-nav > div { cursor: pointer; display: flex; flex-direction: column; gap: 4px; align-items: center; }
-    .overdue-bottom-nav > div:not(:last-child) { border-right: 1px solid #f0f0f0; }
-
-    /* 帮助文字页 */
-    .help-content { padding: 18px 20px; font-size: 15px; line-height: 1.75; color: #222; }
-    .help-content h4 { font-size: 15px; font-weight: 700; margin-top: 10px; margin-bottom: 2px; }
-    .help-content h4:first-child { margin-top: 0; }
-    .help-content p { margin-bottom: 6px; text-align: justify; }
-
-    /* 提示弹窗 */
-    .toast {
-      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      background: rgba(0, 0, 0, 0.78); color: #fff; padding: 10px 18px; border-radius: 8px;
-      font-size: 13px; z-index: 999; display: none; max-width: 80%; text-align: center;
+    .skin-preview-top { height: 64px; padding: 6px 8px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; font-size: 8px; }
+    .skin-preview-top.blue { background: linear-gradient(135deg, #4b8df8 0%, #2b6de8 100%); }
+    .skin-preview-top.red { background: linear-gradient(135deg, #d8232a 0%, #b8141c 100%); }
+    .skin-preview-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; background: #f7f8fa; flex: 1; }
+    .skin-preview-card { background: #fff; border-radius: 3px; font-size: 7px; color: #333; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .skin-preview-foot { padding: 4px 7px; font-size: 8px; color: #666; border-top: 1px solid #f2f2f2; background: #fff; }
+    .skin-name { font-size: 16px; font-weight: 700; color: #111; }
+    .skin-radio {
+      width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #c8c8c8;
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; font-weight: 700;
+      flex-shrink: 0;
     }
+    .skin-radio.checked { background: #d42b2b; border-color: #d42b2b; }
+    .skin-btn-wrap { padding: 18px 16px; }
+    .skin-confirm-btn {
+      width: 100%; height: 48px; border: none; border-radius: 6px;
+      background: #d42b2b; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+
+    /* 登录设置（图10） */
+    .login-set-page { background: #f5f5f7; min-height: 100vh; }
+    .login-set-group { margin-top: 12px; background: #fff; }
+    .login-set-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px; border-bottom: 1px solid #f3f3f3; font-size: 15.5px; color: #222; cursor: pointer;
+    }
+    .login-set-row:last-child { border-bottom: none; }
+    .login-set-arrow { color: #d0d0d0; font-size: 20px; line-height: 1; }
+    .switch-btn {
+      width: 50px; height: 28px; border-radius: 14px; background: #fff; border: 1.5px solid #e2e2e2;
+      position: relative; cursor: pointer; transition: all 0.2s ease; flex-shrink: 0;
+    }
+    .switch-btn::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px;
+      border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+      transition: transform 0.2s ease;
+    }
+    .switch-btn.on { background: var(--brand-primary); border-color: var(--brand-primary); }
+    .switch-btn.on::after { transform: translateX(22px); }
+
+    .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,0.82); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; z-index: 999; display: none; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- 页面1：首页 -->
+  <div id="app-shell" class="app-shell">
     <section id="page-home" class="page active">
       <div class="home-header">
         <div class="home-topbar">
           <button class="icon-btn" onclick="showToast('已退出登录')">退出</button>
           <div class="topbar-icons">
             <button class="icon-btn" onclick="showToast('正在连接在线客服')" aria-label="客服">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
-                <path d="M4 13v4a2 2 0 002 2h1v-6H6a2 2 0 00-2 2zM20 13v4a2 2 0 01-2 2h-1v-6h1a2 2 0 012 2z"/>
-                <path d="M4 13a8 8 0 0116 0"/>
-              </svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 13v4a2 2 0 002 2h1v-6H6a2 2 0 00-2 2zM20 13v4a2 2 0 01-2 2h-1v-6h1a2 2 0 012 2z"/><path d="M4 13a8 8 0 0116 0"/></svg>
             </button>
             <button class="icon-btn" onclick="showToast('暂无新消息')" aria-label="消息">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
-                <rect x="3" y="5" width="18" height="14" rx="1.5"/>
-                <path d="M3.5 6l8.5 6.5L20.5 6"/>
-              </svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 6.5L20.5 6"/></svg>
             </button>
           </div>
         </div>
         <div class="cdb-brand">
-          <svg width="30" height="30" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="3" fill="#fff"/>
-            <path d="M6 26V6h20v5.5H11.5V26H6z" fill="#c91823"/>
-            <rect x="17.5" y="17.5" width="8.5" height="8.5" fill="#c91823"/>
-          </svg>
-          <div>
-            <div class="cdb-cn">国家开发银行</div>
-            <div class="cdb-en">CHINA DEVELOPMENT BANK</div>
-          </div>
+          <svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="#fff"/><path d="M6 26V6h20v5.5H11.5V26H6z" fill="#c91823"/><rect x="17.5" y="17.5" width="8.5" height="8.5" fill="#c91823"/></svg>
+          <div><div class="cdb-cn">国家开发银行</div><div class="cdb-en">CHINA DEVELOPMENT BANK</div></div>
         </div>
       </div>
 
-      <div class="home-banner">
-        <h2>助学贷款</h2>
-        <p>助力圆梦</p>
-      </div>
+      <div class="home-banner"><h2>助学贷款</h2><p>助力圆梦</p></div>
 
       <div class="home-grid">
         <div class="card-3 c3-flow" onclick="showToast('贷款流程：必备材料 / 贷款回执')">
-          <div>
-            <div class="t">贷款流程</div>
-            <div class="s">必备材料<br/>贷款回执</div>
-          </div>
+          <div><div class="t">贷款流程</div><div class="s">必备材料<br/>贷款回执</div></div>
           <div class="card-3-bot">
-            <img class="card-3-img" src="./ic-flow.png" alt="贷款流程" />
+            <img class="card-3-img" src="./ic-flow.png" alt="贷款流程" onerror="this.style.display='none'" />
             <span class="chev">›</span>
           </div>
         </div>
-
         <div class="card-3 c3-info" onclick="showToast('完善资料：个人信息 / 就学信息')">
-          <div>
-            <div class="t">完善资料</div>
-            <div class="s">个人信息<br/>就学信息</div>
-          </div>
+          <div><div class="t">完善资料</div><div class="s">个人信息<br/>就学信息</div></div>
           <div class="card-3-bot">
-            <img class="card-3-img" src="./ic-info.png" alt="完善资料" />
+            <img class="card-3-img" src="./ic-info.png" alt="完善资料" onerror="this.style.display='none'" />
             <span class="chev">›</span>
           </div>
         </div>
-
         <div class="card-3 c3-apply" onclick="openSubpage('page-apply-progress')">
-          <div>
-            <div class="t">申请贷款</div>
-            <div class="s">首次申请<br/>续贷申请</div>
-          </div>
+          <div><div class="t">申请贷款</div><div class="s">首次申请<br/>续贷申请</div></div>
           <div class="card-3-bot">
-            <img class="card-3-img" src="./ic-apply.png" alt="申请贷款" />
+            <img class="card-3-img" src="./ic-apply.png" alt="申请贷款" onerror="this.style.display='none'" />
             <span class="chev">›</span>
           </div>
         </div>
       </div>
 
       <div class="notice-bar" onclick="showToast('公告：国家开发银行关于落实中国人民银行有关政策的通知')">
-        <span class="notice-tag">公告</span>
-        <span class="notice-text">国家开发银行关于落实中国人民银...</span>
-        <span style="color:#555">›</span>
+        <span class="notice-tag">公告</span><span class="notice-text">国家开发银行关于落实中国人民银...</span><span style="color:#555">›</span>
       </div>
 
       <div class="sec-title">快捷服务</div>
       <div class="quick-list">
         <div class="quick-item q-pink" onclick="openSubpage('page-apply-progress')">
-          <img class="quick-img" src="./ic-search.png" alt="申请进度查询" />
-          <div class="q-info">
-            <div class="t">申请进度查询</div>
-            <div class="d">快速查看贷款申请最新进度</div>
-          </div>
+          <img class="quick-img" src="./ic-search.png" alt="申请进度查询" onerror="this.style.display='none'" />
+          <div class="q-info"><div class="t">申请进度查询</div><div class="d">快速查看贷款申请最新进度</div></div>
           <button class="q-btn" style="background:#b92828">去查看</button>
         </div>
-
         <div class="quick-item q-orange" onclick="showToast('共同借款人远程授权')">
-          <img class="quick-img" src="./ic-user.png" alt="共同借款人远程授权" />
-          <div class="q-info">
-            <div class="t">共同借款人远程授权</div>
-            <div class="d">修改信息 发送链接 查询进度</div>
-          </div>
+          <img class="quick-img" src="./ic-user.png" alt="共同借款人远程授权" onerror="this.style.display='none'" />
+          <div class="q-info"><div class="t">共同借款人远程授权</div><div class="d">修改信息 发送链接 查询进度</div></div>
           <button class="q-btn" style="background:#f5a43e">去查看</button>
         </div>
-
         <div class="quick-item q-green" onclick="openSubpage('page-repay-help')">
-          <img class="quick-img" src="./ic-cal.png" alt="还款指南" />
-          <div class="q-info">
-            <div class="t">还款指南</div>
-            <div class="d">还款计划 应还金额</div>
-          </div>
+          <img class="quick-img" src="./ic-cal.png" alt="还款指南" onerror="this.style.display='none'" />
+          <div class="q-info"><div class="t">还款指南</div><div class="d">还款计划 应还金额</div></div>
           <button class="q-btn" style="background:#56a884">去查看</button>
         </div>
       </div>
     </section>
 
-    <!-- 页面2：贷款 -->
     <section id="page-loan" class="page">
-      <div class="loan-header">
-        <div class="h-title">我的贷款</div>
-        <div class="h-amount">¥5000.00</div>
-        <div class="h-sub">未还本金总计 (元)</div>
-      </div>
-
+      <div class="loan-header"><div>我的贷款</div><div class="h-amount">¥5000.00</div><div style="font-size:13px;opacity:0.9">未还本金总计 (元)</div></div>
       <div class="loan-shortcuts">
-        <div class="loan-shortcut-item" onclick="openSubpage('page-loan-records')">
-          <div class="loan-shortcut-icon">¥</div>
-          <span>贷款记录</span>
-        </div>
-        <div class="loan-shortcut-item" onclick="openSubpage('page-apply-progress')">
-          <div class="loan-shortcut-icon">»</div>
-          <span>申请进度</span>
-        </div>
-        <div class="loan-shortcut-item" onclick="showToast('暂无已还款记录')">
-          <div class="loan-shortcut-icon">▣</div>
-          <span>还款记录</span>
-        </div>
+        <div class="loan-shortcut-item" onclick="openSubpage('page-loan-records')"><b>¥</b><span>贷款记录</span></div>
+        <div class="loan-shortcut-item" onclick="openSubpage('page-apply-progress')"><b>»</b><span>申请进度</span></div>
+        <div class="loan-shortcut-item" onclick="showToast('暂无已还款记录')"><b>▣</b><span>还款记录</span></div>
       </div>
-
       <div class="loan-service-box">
         <h3>贷款服务</h3>
         <div class="service-grid">
-          <div class="service-card sc-yellow" onclick="openSubpage('page-apply-progress')">
-            <div>
-              <div class="st">贷款申请</div>
-              <div class="sd">完善资料 在线申请</div>
-            </div>
-            <div class="svc-icon" style="background:#f5b041">申</div>
-          </div>
-          <div class="service-card sc-blue" onclick="showToast('本金延期在线办理')">
-            <div>
-              <div class="st">本金延期</div>
-              <div class="sd">在线申请 快速办理</div>
-            </div>
-            <div class="svc-icon" style="background:#4a86e8">延</div>
-          </div>
-          <div class="service-card sc-green" onclick="openSubpage('page-overdue')">
-            <div>
-              <div class="st">逾期记录</div>
-              <div class="sd">及时还款 避免逾期</div>
-            </div>
-            <div class="svc-icon" style="background:#2ecc71">!</div>
-          </div>
-          <div class="service-card sc-pink" onclick="showToast('账户信息查询')">
-            <div>
-              <div class="st">账户信息</div>
-              <div class="sd">随时掌握账户信息</div>
-            </div>
-            <div class="svc-icon" style="background:#e03131">卡</div>
-          </div>
-          <div class="service-card sc-pink" onclick="openSubpage('page-repay-help')">
-            <div>
-              <div class="st">还款帮助</div>
-              <div class="sd">还款账单 续贷问答</div>
-            </div>
-            <div class="svc-icon" style="background:#e03131">助</div>
-          </div>
-          <div class="service-card sc-blue" onclick="openSubpage('page-repay-help')">
-            <div>
-              <div class="st">随时还款帮助</div>
-              <div class="sd">还款解读 操作解答</div>
-            </div>
-            <div class="svc-icon" style="background:#2b54a8">Q</div>
-          </div>
-          <div class="service-card sc-sky" onclick="openSubpage('page-renew-help')">
-            <div>
-              <div class="st">续贷帮助</div>
-              <div class="sd">还款解读 续贷问答</div>
-            </div>
-            <div class="svc-icon" style="background:#339af0">续</div>
-          </div>
+          <div class="service-card" onclick="openSubpage('page-apply-progress')"><b>贷款申请</b><div style="font-size:11px;color:#777">完善资料 在线申请</div></div>
+          <div class="service-card" onclick="showToast('本金延期在线办理')"><b>本金延期</b><div style="font-size:11px;color:#777">在线申请 快速办理</div></div>
+          <div class="service-card" onclick="openSubpage('page-overdue')"><b>逾期记录</b><div style="font-size:11px;color:#777">及时还款 避免逾期</div></div>
+          <div class="service-card" onclick="showToast('账户信息查询')"><b>账户信息</b><div style="font-size:11px;color:#777">随时掌握账户信息</div></div>
+          <div class="service-card" onclick="openSubpage('page-repay-help')"><b>还款帮助</b><div style="font-size:11px;color:#777">还款账单 续贷问答</div></div>
+          <div class="service-card" onclick="openSubpage('page-repay-help')"><b>随时还款帮助</b><div style="font-size:11px;color:#777">还款解读 操作解答</div></div>
+          <div class="service-card" onclick="openSubpage('page-renew-help')"><b>续贷帮助</b><div style="font-size:11px;color:#777">还款解读 续贷问答</div></div>
         </div>
       </div>
     </section>
 
-    <!-- 页面3：我的 -->
     <section id="page-mine" class="page">
-      <div class="mine-header">
-        <div class="mine-avatar">👦</div>
-        <div class="mine-name">你好,吴*悦!</div>
-      </div>
-      <div class="mine-top-cards">
-        <div class="mine-card-btn" onclick="showToast('资料修改')"><span>📝</span><span>资料修改</span></div>
-        <div class="mine-card-btn" onclick="showToast('毕业确认')"><span>🎓</span><span>毕业确认</span></div>
-      </div>
-      <div class="mine-list">
-        <div class="mine-row" onclick="showToast('资助中心查询')"><div class="mine-row-left"><span class="mine-row-icon">◇</span><span>资助中心查询</span></div><span class="mine-arrow">›</span></div>
-        <div class="mine-row" onclick="showToast('常见问题')"><div class="mine-row-left"><span class="mine-row-icon">?</span><span>常见问题</span></div><span class="mine-arrow">›</span></div>
-        <div class="mine-row" onclick="showToast('一键换肤')"><div class="mine-row-left"><span class="mine-row-icon">👕</span><span>一键换肤</span></div><span class="mine-arrow">›</span></div>
-        <div class="mine-row" onclick="showToast('登录设置')"><div class="mine-row-left"><span class="mine-row-icon">⚙</span><span>登录设置</span></div><span class="mine-arrow">›</span></div>
-        <div class="mine-row" onclick="showToast('用户隐私政策条款')"><div class="mine-row-left"><span class="mine-row-icon">📄</span><span>用户隐私政策条款</span></div><span class="mine-arrow">›</span></div>
-        <div class="mine-row" onclick="showToast('系统权限管理')"><div class="mine-row-left"><span class="mine-row-icon">🔒</span><span>系统权限管理</span></div><span class="mine-arrow">›</span></div>
-        <div class="mine-row" onclick="showToast('关于 APP v3.2.0')"><div class="mine-row-left"><span class="mine-row-icon">ⓘ</span><span>关于 APP</span></div><span class="mine-arrow">›</span></div>
-        <div class="mine-row" onclick="showToast('缓存已清除')"><div class="mine-row-left"><span class="mine-row-icon">🗑</span><span>清除缓存</span></div><span class="mine-arrow">›</span></div>
-        <div class="mine-row" onclick="showToast('账号注销需前往资助中心确认')"><div class="mine-row-left"><span class="mine-row-icon">⏻</span><span>注销</span></div><span class="mine-arrow">›</span></div>
-      </div>
-      <div class="logout-btn" onclick="showToast('已安全退出')">安全退出</div>
+      <div class="mine-header"><div style="width:48px;height:48px;border-radius:50%;background:#fff;color:var(--brand-primary);display:flex;align-items:center;justify-content:center;font-weight:700">吴</div><div>你好,吴*悦!</div></div>
+      <div class="mine-row" onclick="showToast('资料修改')"><span>资料修改</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('毕业确认')"><span>毕业确认</span><span>›</span></div>
+      <div class="mine-row" onclick="openSubpage('page-center-query')"><span>资助中心查询</span><span>›</span></div>
+      <div class="mine-row" onclick="openSubpage('page-faq')"><span>常见问题</span><span>›</span></div>
+      <div class="mine-row" onclick="openSubpage('page-skin')"><span>一键换肤</span><span>›</span></div>
+      <div class="mine-row" onclick="openSubpage('page-login-settings')"><span>登录设置</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('用户隐私政策条款')"><span>用户隐私政策条款</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('系统权限管理')"><span>系统权限管理</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('关于 APP v3.2.0')"><span>关于 APP</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('缓存已清除')"><span>清除缓存</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('账号注销需前往资助中心确认')"><span>注销</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('已安全退出')"><span>安全退出</span><span>›</span></div>
     </section>
 
-    <!-- 贷款申请进度页 -->
-    <section id="page-apply-progress" class="page subpage progress-page">
-      <div class="sub-navbar">
-        <span class="sub-back" onclick="goBack('page-loan')">‹</span>
-        <span>贷款申请进度</span>
-      </div>
-      <div class="progress-card">
-        <div class="progress-meta">
-          <span class="progress-badge">生源地</span>
-          <span class="progress-year">2026-2027学年</span>
-          <span class="progress-status">审核中</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item"><div class="timeline-dot">✓</div><div class="timeline-title">在线提交</div></div>
-          <div class="timeline-item"><div class="timeline-dot">✓</div><div class="timeline-title">已远程受理</div></div>
-          <div class="timeline-item"><div class="timeline-dot">✓</div><div class="timeline-title">生成电子合同</div><span class="timeline-link" onclick="showToast('电子合同下载中')">下载电子合同</span></div>
-          <div class="timeline-item"><div class="timeline-dot">✓</div><div class="timeline-title">受理证明已盖章</div><span class="timeline-link" onclick="showToast('受理证明下载中')">下载受理证明</span></div>
-          <div class="timeline-item"><div class="timeline-dot">✓</div><div class="timeline-title">开行审批中</div></div>
-          <div class="timeline-item"><div class="timeline-dot">✓</div><div class="timeline-title">审批通过</div></div>
-          <div class="timeline-item"><div class="timeline-dot">✓</div><div class="timeline-title">已发放</div></div>
-        </div>
+    <!-- 资助中心查询（图1） -->
+    <section id="page-center-query" class="page subpage center-empty-page">
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-mine')">‹</span><span>资助中心查询</span></div>
+      <div class="center-empty-box">暂无数据</div>
+    </section>
+
+    <!-- 常见问题（图2~8 下滑模式） -->
+    <section id="page-faq" class="page subpage faq-page">
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-mine')">‹</span><span>常见问题</span></div>
+      <div class="faq-body">
+        <h3>一、贷款申请相关问题</h3>
+        <h4>1.申请时间</h4>
+        <p>助学贷款申请时间一般在每年7月-9月，各地具体时间不同，可咨询当地县级资助管理部门确认。</p>
+
+        <h4>2.满足什么条件能办理助学贷款</h4>
+        <p>1.具有中华人民共和国国籍；</p>
+        <p>2.诚实守信，遵纪守法；</p>
+        <p>3.被根据国家有关规定批准设立，实施高等学历教育的全日制普通本科高校、高等职业学校和高等专科学校（含民办高校和独立学院、科研院所、党校、行政学院、会计学院学校名单以教育部公布的为准）正式录取，取得真实、合法、有效的录取通知书的全日制新生或高校在读的专本科学生、研究生和第二学士学生；</p>
+        <p>4.学生本人入学前户籍，其共同借款人户籍均在本县（市、区）；</p>
+        <p>5.家庭经济困难，本人及其家庭的经济能力难以满足在校期间的学习、生活基本支出；</p>
+        <p>6.当年没有获得其他助学贷款。</p>
+
+        <h4>3.贷款金额</h4>
+        <p>全日制普通本专科生每生每学年不超过<span class="faq-num-red">20000元</span>，全日制研究生（含硕士研究生、博士研究生）每生每学年不超过<span class="faq-num-red">25000元</span>，不低于1000元，助学贷款优先用于支付在校期间学费和住宿费，超出部分可用于弥补日常生活费。借款学生应根据实际情况，合理确定贷款金额。</p>
+
+        <h4>4.贷款期限</h4>
+        <p>最长贷款期限为剩余学制加15年确定，最短不少于5年，最长不超过22年，其中，包括还本宽限期5年。</p>
+        <p>注：该政策为2020年开始实施，对于2020年新增合同，还本宽限期为5年。</p>
+
+        <h4>5. 贷款利率</h4>
+        <p>执行中国人民银行授权全国银行间同业拆借中心发布的同期五年以上贷款市场报价利率LPR5Y-70个基点（即LPR5Y-0.7%），每年12月21日根据最新LPR5Y调整一次。</p>
+
+        <h4>6.首次贷款流程：</h4>
+        <p>您可以使用本APP或登录学生在线系统（https://sls.cdb.com.cn）在线填写申请信息并导出申请表。未通过预申请学生需要提供家庭经济困难认定申请表，已通过预申请的首贷学生无需进行填写。然后，您需携带您的身份证、学生证或录取通知书、户口簿、申请表、认定表等材料和共同借款人（生源地）的身份证，和共同借款人一起前往县级资助管理部门办理贷款申请。</p>
+        <p>注：具体所需材料及办理时间以当地资助中心为准。回执单需要在开学后尽快交给高校老师进行录入，10月20日后将无法录入。</p>
+
+        <h4>7.续贷流程：</h4>
+        <p>现场办理：您或共同借款人任意一方携带身份证和申请表前往县级资助管理部门办理续贷手续即可。</p>
+        <p>续贷无需进行资格审查，申请表无需盖章。</p>
+        <p>远程办理：您可以使用国家开发银行助学贷款APP或登录学生在线服务系统（网址:https://sls.cdb.com.cn），按提示在线填写贷款信息和100-200字符的续贷声明，选择网上办理，使用代理结算机构APP完成身份认证，提交申请，待资助中心老师审核后（一般为五个工作日），学生可自行使用APP或登录学生在线服务系统下载打印合同和受理证明(回执单)。注：需当地县级资助管理部门开通远程受理功能</p>
+
+        <h3>二、贷款发放</h3>
+        <p>助学贷款在审批通过后，一般在12月前陆续通过代理结算机构账户发放qq到高校，可随时使用国家开发银行助学贷款APP或登录学生在线系统查询贷款申请进度。</p>
+        <p>助学贷款发放金额为合同金额，贷款发放时开发银行将按照高校录入的电子回执金额把相应学费和住宿费资金转给高校，剩余部分将留存在您的助学贷款指定账户中。</p>
+        <p>您可在对应代理结算机构APP（“学生在线系统-我的贷款-合同信息”查看代理结算机构）中根据提示完成指定账户的实名认证，以查询或提取结余资金。</p>
+
+        <h3>三、还款</h3>
+        <p>建议您登录学生在线系统（https://sls.cdb.com.cn）、国家开发银行助学贷款APP或阅读借款合同查询您的还款计划，并按期足额还款。</p>
+
+        <h4>1.自付本息还款时间</h4>
+        <p>您在就读高校期间的利息由财政补贴，毕业当年12月起需按照合同约定开始自行偿还助学贷款本息，建议您按期登录学生在线系统（https://sls.cdb.com.cn）或阅读借款合同查询您的还款计划，并按期足额还款。</p>
+        <p>如您在贷款期间，考上了更高一级的学位，比如专科升本科，本科升研究生，则在上学期间，其贷款利息依旧由地方财政进行补贴，一直到其毕业为止。在升学毕业之前，需联系资助中心老师办理就学信息变更及还款计划变更，如不变更，则默认视为其已经毕业，需要按照国家开发银行规定，自付利息。（变更时间截至到毕业当年7月31日）</p>
+
+        <h4>2.正常还款</h4>
+        <p>我行助学贷款为等额本金偿还，每年12月20日（最后一年为9月20日）为还款日，您可根据合同约定的结算支付账户选择相应的支付宝、代理结算行APP进行还款，也可以使用云闪付或去全国任意一个支持POS机还款的县级资助管理部门，用银联卡（须为借记卡）还款。</p>
+
+        <h4>3.灵活还款</h4>
+        <p>学生可通过代理机构渠道，包括代理机构APP、银联POS机和云闪付进行随时还款，还款前要完成签约，本人还款和他人代还均需签约。签约以学生为维度，如学生名下存在未结清合同，则可通过学生在线系统或代理机构APP（银联和招行渠道暂不支持签约）进行签约操作。2023年（含）及以后签订助学贷款合同的学生、中职补充助学贷款学生，无需签约，自动开启随时还款功能。</p>
+        <p>还款方式转换后，可以通过支付宝、代理结算行APP、云闪付、POS中的助学贷款模块在我行允许的时间内进行申请并实时还款。</p>
+        <p>每日22点半到24点期间为银行结算时间，无法还款。合同到期日前5天以及财政贴息申领期（每年11月中下旬）、年度结算日期等时间段为系统核对日期，无法进行提前还款，具体以学生在代理机构终端操作随时还款时显示状态为准。</p>
+        <p>温馨提示：如申请随时还款后未足额支付，该次申请失效，需重新申请；如通过随时还款进行提前还款，当年应还款时间（合同到期日）仍然需要进行还款；同一合同在同一结算周期（一般在3-5天）只能申请一次；部分随时还款剩余金额还需按照合同约定正常还款。</p>
+
+        <h4>4.逾期还款</h4>
+        <p>借款人未按合同约定期限足额归还本息的，视为逾期，将对逾期本金计收罚息，罚息利率为本合同借款利率的130%。对于逾期学生，如已转换还款方式，将不再支持其将还款资金提前存入指定账户，需要学生通过随时还款方式支付逾期金额。学生完成资金支付，等待系统结算后，可以登录学生在线系统、国家助学贷款APP查询还款记录；如未转换还款方式，仍可以将还款资金提前存入指定账户中，指定账户要满足扣款条件。每月（除11月）代理机构发起代扣款，扣款完成后，可以在系统结算日期下月初登录系统查询还款记录。</p>
+        <p>根据征信管理相关规定，我行将按期上报您的贷款、还款及逾期情况，征信不良记录将在逾期事件终止（偿还逾期本息）5年后清除。</p>
+
+        <h4>5.还款结果查询</h4>
+        <p>灵活还款：等待系统结算后，可以登录学生在线系统、国家助学贷款APP查询还款记录；</p>
+        <p>被动扣款：需要在系统显示的还款日期<span class="faq-highlight">下月初</span>登录学生在线系统、国家助学贷款APP查询还款记录。</p>
+
+        <h3>四、毕业确认</h3>
+        <p>毕业前还清贷款可以不做毕业确认。毕业后升学的需要做毕业确认。毕业后升学续贷的也需要做毕业确认。</p>
+        <p>毕业确认操作：学生登录学生在线系统（https://sls.cdb.com.cn），在“毕业确认申请”功能中提交毕业确认申请。高校老师对学生的毕业确认申请进行审核。毕业后按期足额还款就行，无其它手续。</p>
+
+        <h3>五、结清证明</h3>
+        <p>生源地助学贷款：学生在线系统显示全部贷款合同状态为“已结清”，学生可联系资助中心老师导出打印结清证明。</p>
+        <p>高校助学贷款：学生在线系统显示全部贷款合同状态为“已结清”，学生可登录系统，在“我的贷款”中导出结清证明。</p>
+
+        <h3>六、其他</h3>
+        <h4>1.支付宝相关问题</h4>
+        <p>如果忘记支付宝登录密码，您可以登录学生在线系统(https://sls.cdb.com.cn)查询还款账号(****.cdb@sina.cn)和支付宝初始密码(也是新浪邮箱账号密码)，可以通过新浪邮箱找回，或拨打支付宝24小时服务热线95188。支付宝账号不存在，可能是登录名改了，您可以问95188，查询身份证号有哪几个支付宝账号，哪个是由助学贷款改过来的，用改后的登录名登录即可。</p>
+        <p>支付宝被动扣款：您需在指定支付宝账号进行实名认证，并在还款日期保证指定支付宝账户余额充足。</p>
+        <p>注意：如您开通了余额支付功能或余额宝等自动转款功能，您支付宝账户的还款金额可能会被自动转出，请您关闭自动转款功能，并确保每月20日前(11月除外)账户余额充足，避免还款失败。</p>
+
+        <h4>2.代理结算银行相关问题</h4>
+        <p>代理结算银行如何查看并绑定指定账户编号：您可登录学生在线系统(https://sls.cdb.com.cn)查询代理结算指定账户编号或在贷款合同“第二条账户开立”中“指定账户”处查看编号信息。该编号用于关联国家开发银行借款发放、资金划付和本息回收信息。</p>
+        <p>您可在在借款合同签订次日或收到代理结算银行发送的短信通知后，登录代理结算银行App，搜索“助学贷款”进入助学贷款专区，点击“绑定助学贷款账户”，将该编号与银行账户进行绑定后，绑定的银行账户可作为贷款收款及还款账户。</p>
       </div>
     </section>
 
-    <!-- 贷款记录页 -->
-    <section id="page-loan-records" class="page subpage">
-      <div class="sub-navbar">
-        <span class="sub-back" onclick="goBack('page-loan')">‹</span>
-        <span>我的贷款</span>
-      </div>
-      <div class="record-tabs">
-        <div class="record-tab" id="tab-unsigned" onclick="switchRecordTab('unsigned')">待签合同</div>
-        <div class="record-tab active" id="tab-signed" onclick="switchRecordTab('signed')">已签合同</div>
-      </div>
-      <div id="record-unsigned" style="display:none; padding: 60px 20px; text-align:center; color:#999; font-size:14px;">暂无待签合同</div>
-      <div id="record-signed">
-        <div class="record-card">
-          <div class="record-card-head">2026-2027年生源地助学贷款</div>
-          <div class="record-card-body">
-            <div class="record-date">截至 2026-12-22 日应还</div>
-            <div class="record-amounts"><span>¥ 0.00元</span><span class="divider"></span><span>¥ 5000.00元</span></div>
-            <div class="record-actions">
-              <button class="pill-btn pill-blue" onclick="showToast('合同详情：生源地助学贷款 5000元')">详情</button>
-              <button class="pill-btn pill-blue" onclick="showToast('电子合同已加载')">电子合同</button>
-              <button class="pill-btn pill-orange" onclick="showToast('受理证明已生成')">受理证明</button>
+    <!-- 一键换肤（图9） -->
+    <section id="page-skin" class="page subpage skin-page">
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-mine')">‹</span><span>一键换肤</span></div>
+      <div class="skin-list">
+        <div class="skin-item" onclick="selectSkin('blue')">
+          <div class="skin-left">
+            <div class="skin-preview">
+              <div class="skin-preview-top blue"><span>1:20 PM</span><span>立即登录</span></div>
+              <div class="skin-preview-cards">
+                <div class="skin-preview-card"><span>✎</span><span>资料完善</span></div>
+                <div class="skin-preview-card"><span>🎓</span><span>毕业确认申请</span></div>
+              </div>
+              <div class="skin-preview-foot">◇ 资助中心查询 ›</div>
             </div>
+            <div class="skin-name">蓝色</div>
           </div>
+          <div id="radio-blue" class="skin-radio">✓</div>
+        </div>
+
+        <div class="skin-item" onclick="selectSkin('red')">
+          <div class="skin-left">
+            <div class="skin-preview">
+              <div class="skin-preview-top red"><span>1:20 PM</span><span>立即登录</span></div>
+              <div class="skin-preview-cards">
+                <div class="skin-preview-card"><span>📄</span><span>资料完善</span></div>
+                <div class="skin-preview-card"><span>🎓</span><span>毕业确认申请</span></div>
+              </div>
+              <div class="skin-preview-foot">◇ 资助中心查询 ›</div>
+            </div>
+            <div class="skin-name">默认主题</div>
+          </div>
+          <div id="radio-red" class="skin-radio checked">✓</div>
+        </div>
+      </div>
+      <div class="skin-btn-wrap">
+        <button class="skin-confirm-btn" onclick="confirmSkin()">确认切换</button>
+      </div>
+    </section>
+
+    <!-- 登录设置（图10） -->
+    <section id="page-login-settings" class="page subpage login-set-page">
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-mine')">‹</span><span>登录设置</span></div>
+      <div class="login-set-group">
+        <div class="login-set-row" onclick="showToast('修改身份证号的登录密码')">
+          <span>修改身份证号的登录密码</span><span class="login-set-arrow">›</span>
+        </div>
+      </div>
+      <div class="login-set-group">
+        <div class="login-set-row" onclick="toggleSwitch('fingerprint')">
+          <span>使用指纹验证登录</span>
+          <button id="sw-fingerprint" class="switch-btn" type="button" aria-label="指纹登录开关"></button>
+        </div>
+        <div class="login-set-row" onclick="toggleSwitch('gesture')">
+          <span>使用手势密码登录</span>
+          <button id="sw-gesture" class="switch-btn" type="button" aria-label="手势密码开关"></button>
+        </div>
+        <div class="login-set-row" onclick="showToast('修改登录手机号')">
+          <span>修改登录手机号</span><span class="login-set-arrow">›</span>
+        </div>
+      </div>
+      <div class="login-set-group">
+        <div class="login-set-row" onclick="showToast('默认登录方式设置')">
+          <span>默认登录方式设置</span><span class="login-set-arrow">›</span>
         </div>
       </div>
     </section>
 
-    <!-- 逾期记录页 -->
-    <section id="page-overdue" class="page subpage overdue-page">
-      <div class="sub-navbar blue">
-        <span class="sub-back" onclick="goBack('page-loan')">‹</span>
-        <span>国家开发银行助学贷款</span>
-        <span class="sub-right" onclick="showToast('正在联系客服')">🎧</span>
-      </div>
-      <div class="overdue-banner">
-        <div class="overdue-excl">!</div>
-        <div>
-          <div class="ot">账户已逾期</div>
-          <div class="od">请尽快还款，避免产生更多逾期费用及不良影响</div>
-        </div>
-      </div>
-      <div class="overdue-card">
-        <div class="overdue-center">
-          <div class="overdue-label">逾期金额</div>
-          <div class="overdue-amount">¥ 5,000.00</div>
-          <div class="overdue-days">逾期天数：<span>1</span> 天</div>
-        </div>
-        <div class="kv-list">
-          <div class="kv-row"><span class="k">贷款合同编号</span><span class="v">DF2023*******1234</span></div>
-          <div class="kv-row"><span class="k">贷款类型</span><span class="v">国家助学贷款 (生源地)</span></div>
-          <div class="kv-row"><span class="k">当前状态</span><span class="status-tag">逾期</span></div>
-          <div class="kv-row"><span class="k">应还款日</span><span class="v">2026年12月20日</span></div>
-          <div class="kv-row"><span class="k">逾期开始日</span><span class="v">2026年12月21日</span></div>
-        </div>
-        <button class="repay-main-btn" onclick="showToast('请通过云闪付或支付宝等代理结算机构还款')">立即还款</button>
-        <div class="plan-link" onclick="showToast('当前应还本金 5,000.00 元')">查看还款计划 ›</div>
-      </div>
-      <div class="overdue-info-card">
-        <div class="overdue-info-title">还款信息</div>
-        <div class="kv-list" style="padding:0">
-          <div class="kv-row"><span class="k">应还本金</span><span class="v">¥ 5,000.00</span></div>
-          <div class="kv-row"><span class="k">应还利息</span><span class="v">¥ 0.00</span></div>
-          <div class="kv-row"><span class="k">合计应还</span><span class="v" style="color:#c81623; font-weight:700">¥ 5,000.00</span></div>
-        </div>
-      </div>
-      <div class="overdue-bottom-nav">
-        <div onclick="showToast('还款明细')"><span>📄</span><span>还款明细</span></div>
-        <div onclick="showToast('还款计划')"><span>📅</span><span>还款计划</span></div>
-        <div onclick="openSubpage('page-repay-help')"><span>?</span><span>常见问题</span></div>
+    <section id="page-apply-progress" class="page subpage">
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>贷款申请进度</span></div>
+      <div class="progress-card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:18px"><span style="background:var(--brand-primary);color:#fff;padding:2px 10px;border-radius:12px;font-size:12px">生源地</span><b>2026-2027学年</b><span style="background:var(--brand-soft);color:var(--brand-primary);padding:2px 10px;border-radius:12px;font-size:12px">审核中</span></div>
+        <div class="tl-item">在线提交</div><div class="tl-item">已远程受理</div>
+        <div class="tl-item">生成电子合同<div style="color:var(--brand-primary);font-size:13px" onclick="showToast('下载电子合同')">下载电子合同</div></div>
+        <div class="tl-item">受理证明已盖章<div style="color:var(--brand-primary);font-size:13px" onclick="showToast('下载受理证明')">下载受理证明</div></div>
+        <div class="tl-item">开行审批中</div><div class="tl-item">审批通过</div><div class="tl-item">已发放</div>
       </div>
     </section>
 
-    <!-- 到期还款帮助页 -->
+    <section id="page-loan-records" class="page subpage">
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>我的贷款</span></div>
+      <div class="progress-card"><b>2026-2027年生源地助学贷款</b><div style="margin-top:8px;color:var(--brand-primary);font-weight:700">¥ 0.00元 | ¥ 5000.00元</div></div>
+    </section>
+    <section id="page-overdue" class="page subpage">
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>国家开发银行助学贷款</span></div>
+      <div class="progress-card" style="text-align:center"><div style="color:var(--brand-primary);font-weight:700">账户已逾期</div><div style="font-size:34px;font-weight:700;color:var(--brand-primary);margin:10px 0">¥ 5,000.00</div><div>逾期天数：1 天</div></div>
+    </section>
     <section id="page-repay-help" class="page subpage">
-      <div class="sub-navbar">
-        <span class="sub-back" onclick="goBack('page-loan')">‹</span>
-        <span>到期还款帮助</span>
-      </div>
-      <div class="help-content">
-        <h4>1. 年底到期本息还款时间</h4>
-        <p>2025年11月10日至12月20日</p>
-        <h4>2. 还款方式</h4>
-        <p>还款方式一：11月10日至12月20日间，可通过云闪付APP中的国家助学贷款小程序、助学贷款专用POS机或对应的代理结算机构（支付宝、招商、交通或平安）APP，查询年度应还金额并支付还款资金。</p>
-        <p>还款方式二：12月20日23：00前将名下所有助学贷款合同的还款资金（可以通过学生在线系统查询）足额存入本人借款合同约定的指定账户，我行将于12月21日进行扣收。</p>
-        <h4>3. 注意事项：</h4>
-        <p>11月10日至12月20日间偿还到期本息还款成功后该笔还款无法撤销，如您在偿还到期应还的基础上计划提前偿还未来年度应本金，请合并还款金额，一并通过该通道一次性偿还。如您为在校学生且计划于11月10日至12月20日期间提前还款，请通过对应的代理结算机构（支付宝、招商、交通或平安）申请。如您未按借款合同约定及时足额还款，将产生逾期。</p>
-      </div>
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>到期还款帮助</span></div>
+      <div class="progress-card" style="line-height:1.8;font-size:14px">1. 年底到期本息还款时间：2025年11月10日至12月20日。<br/>2. 可通过云闪付小程序或代理结算机构 APP 还款。</div>
     </section>
-
-    <!-- 续贷帮助页 -->
     <section id="page-renew-help" class="page subpage">
-      <div class="sub-navbar">
-        <span class="sub-back" onclick="goBack('page-loan')">‹</span>
-        <span>续贷帮助</span>
-      </div>
-      <div class="help-content">
-        <h4>1、申请入口</h4>
-        <p>当您已申请过贷款，再次申请为续贷。您可以通过首页“申请贷款”或贷款页面“贷后服务-贷款申请”按钮申请。</p>
-        <h4>2、办理方式</h4>
-        <p>我们提供两种办理方式：一是现场办理，二是线上办理。</p>
-        <p>现场办理：填写个人信息、共同贷款人信息，打印申请表前往资助中心办理。</p>
-        <p>线上办理：填写个人信息、共同借款人信息、续贷声明，线上提交办理。</p>
-      </div>
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>续贷帮助</span></div>
+      <div class="progress-card" style="line-height:1.8;font-size:14px">提供现场办理与线上办理两种方式。</div>
     </section>
 
-    <!-- 底部导航栏 -->
     <nav id="tab-bar" class="tab-bar">
-      <div class="tab-item active" data-target="page-home" onclick="switchTab('page-home')">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
-        <span>首页</span>
-      </div>
-      <div class="tab-item" data-target="page-loan" onclick="switchTab('page-loan')">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 5l4 5-4 5-4-5 4-5z"/></svg>
-        <span>贷款</span>
-      </div>
-      <div class="tab-item" data-target="page-mine" onclick="switchTab('page-mine')">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
-        <span>我的</span>
-      </div>
+      <div class="tab-item active" data-target="page-home" onclick="switchTab('page-home')"><span>首页</span></div>
+      <div class="tab-item" data-target="page-loan" onclick="switchTab('page-loan')"><span>贷款</span></div>
+      <div class="tab-item" data-target="page-mine" onclick="switchTab('page-mine')"><span>我的</span></div>
     </nav>
-
     <div id="toast" class="toast"></div>
   </div>
 
   <script>
-    function switchTab(pageId) {
+    let pendingSkin = localStorage.getItem('cdb_skin') || 'red';
+    let appliedSkin = pendingSkin;
+
+    function applySkin(skin) {
+      const shell = document.getElementById('app-shell');
+      shell.classList.toggle('theme-blue', skin === 'blue');
+      document.getElementById('radio-blue').classList.toggle('checked', skin === 'blue');
+      document.getElementById('radio-red').classList.toggle('checked', skin === 'red');
+    }
+    function selectSkin(skin) {
+      pendingSkin = skin;
+      document.getElementById('radio-blue').classList.toggle('checked', skin === 'blue');
+      document.getElementById('radio-red').classList.toggle('checked', skin === 'red');
+    }
+    function confirmSkin() {
+      appliedSkin = pendingSkin;
+      localStorage.setItem('cdb_skin', appliedSkin);
+      applySkin(appliedSkin);
+      showToast(appliedSkin === 'blue' ? '已切换为蓝色主题' : '已切换为默认主题');
+    }
+
+    function toggleSwitch(key) {
+      const el = document.getElementById('sw-' + key);
+      const nextState = !el.classList.contains('on');
+      el.classList.toggle('on', nextState);
+      showToast(key === 'fingerprint'
+        ? (nextState ? '已开启指纹验证登录' : '已关闭指纹验证登录')
+        : (nextState ? '已开启手势密码登录' : '已关闭手势密码登录'));
+    }
+
+    function switchTab(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById(pageId).classList.add('active');
+      document.getElementById(id).classList.add('active');
       document.getElementById('tab-bar').classList.remove('hidden');
-      document.querySelectorAll('.tab-item').forEach(t => {
-        t.classList.toggle('active', t.dataset.target === pageId);
-      });
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.toggle('active', t.dataset.target === id));
       window.scrollTo(0, 0);
     }
-    function openSubpage(pageId) {
+    function openSubpage(id) {
+      if (id === 'page-skin') {
+        pendingSkin = appliedSkin;
+        applySkin(appliedSkin);
+      }
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById(pageId).classList.add('active');
+      document.getElementById(id).classList.add('active');
       document.getElementById('tab-bar').classList.add('hidden');
       window.scrollTo(0, 0);
     }
-    function goBack(targetTabId) { switchTab(targetTabId || 'page-loan'); }
-    function switchRecordTab(type) {
-      const unsignedTab = document.getElementById('tab-unsigned');
-      const signedTab = document.getElementById('tab-signed');
-      const unsignedBox = document.getElementById('record-unsigned');
-      const signedBox = document.getElementById('record-signed');
-      if (type === 'unsigned') {
-        unsignedTab.classList.add('active'); signedTab.classList.remove('active');
-        unsignedBox.style.display = 'block'; signedBox.style.display = 'none';
-      } else {
-        signedTab.classList.add('active'); unsignedTab.classList.remove('active');
-        signedBox.style.display = 'block'; unsignedBox.style.display = 'none';
-      }
-    }
-    let toastTimer = null;
+    function goBack(id) { switchTab(id || 'page-mine'); }
+    let timer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.style.display = 'block';
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.style.display = 'none', 1800);
+      clearTimeout(timer); timer = setTimeout(() => el.style.display = 'none', 1800);
     }
+
+    applySkin(appliedSkin);
   </script>
 </body>
 </html>

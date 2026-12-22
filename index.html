@@ -118,7 +118,7 @@
 
     /* 其他页面精简样式 */
     .sub-navbar { height: 48px; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #f0f0f0; font-size: 16px; font-weight: 600; }
-    .sub-back { position: absolute; left: 12px; background: none; border: none; color: #222; cursor: pointer; padding: 6px; }
+    .sub-back { position: absolute; left: 12px; background: none; border: none; color: #222; font-size: 24px; line-height: 1; cursor: pointer; padding: 6px; }
     .loan-head { background: #c91823; color: #fff; text-align: center; padding: 20px 16px 56px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
     .loan-amt { font-size: 38px; font-weight: 600; margin: 10px 0 4px; }
     .loan-box { margin: -32px 12px 12px; background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
@@ -130,6 +130,92 @@
     .tl-item { position: relative; padding: 0 0 24px 32px; border-left: 2px solid #c91823; margin-left: 10px; }
     .tl-item:last-child { border-left-color: transparent; }
     .tl-dot { position: absolute; left: -12px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #c91823; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+    /* 个人信息 / 账户信息页（按原容器宽窄完整适配） */
+    #page-account-info { background: #fff; padding-bottom: 36px; }
+    .info-list { width: 100%; }
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #f2f3f5;
+      font-size: 16px;
+      gap: 12px;
+    }
+    .info-label { color: #333; flex-shrink: 0; }
+    .req-star { color: #e53935; margin-left: 2px; }
+    .info-val-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+      text-align: right;
+    }
+    .info-val { color: #222; word-break: break-all; }
+    .info-val.muted { color: #9a9ea6; }
+    .info-arrow { color: #c2c6ce; font-size: 19px; line-height: 1; flex-shrink: 0; }
+    .info-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .info-switch input { opacity: 0; width: 0; height: 0; }
+    .info-slider {
+      position: absolute;
+      inset: 0;
+      background: #dcdfe6;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+    .info-slider::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      left: 2px;
+      top: 2px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+      transition: transform 0.2s;
+    }
+    .info-switch input:checked + .info-slider { background: #c91823; }
+    .info-switch input:checked + .info-slider::before { transform: translateX(22px); }
+    .info-addr-section { padding: 14px 18px 8px; }
+    .info-addr-title { font-size: 16px; color: #333; margin-bottom: 12px; }
+    .info-addr-box {
+      background: #f5f6f8;
+      border-radius: 8px;
+      padding: 15px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .info-addr-region {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+      font-size: 15px;
+    }
+    .info-addr-region .lbl { color: #8c9098; flex-shrink: 0; }
+    .info-addr-region .val { color: #222; text-align: right; }
+    .info-addr-detail {
+      font-size: 15px;
+      color: #222;
+      line-height: 1.55;
+      width: 100%;
+    }
 
     /* 逾期记录页（顶栏与首页统一为 #c91823） */
     #page-overdue { background: #f4f5f7; padding-bottom: 76px; }
@@ -417,7 +503,7 @@
           <div class="loan-card" onclick="openSubpage('page-apply-progress')"><b>贷款申请</b><div style="font-size:11px;color:#777;margin-top:4px">完善资料 在线申请</div></div>
           <div class="loan-card" onclick="showToast('本金延期在线办理')"><b>本金延期</b><div style="font-size:11px;color:#777;margin-top:4px">在线申请 快速办理</div></div>
           <div class="loan-card" onclick="openSubpage('page-overdue')"><b>逾期记录</b><div style="font-size:11px;color:#777;margin-top:4px">及时还款 避免逾期</div></div>
-          <div class="loan-card" onclick="showToast('账户信息查询')"><b>账户信息</b><div style="font-size:11px;color:#777;margin-top:4px">随时掌握账户信息</div></div>
+          <div class="loan-card" onclick="openSubpage('page-account-info')"><b>账户信息</b><div style="font-size:11px;color:#777;margin-top:4px">随时掌握账户信息</div></div>
           <div class="loan-card" onclick="openSubpage('page-repay-help')"><b>还款帮助</b><div style="font-size:11px;color:#777;margin-top:4px">还款账单 续贷问答</div></div>
           <div class="loan-card" onclick="openSubpage('page-repay-help')"><b>随时还款帮助</b><div style="font-size:11px;color:#777;margin-top:4px">还款解读 操作解答</div></div>
           <div class="loan-card" onclick="openSubpage('page-renew-help')"><b>续贷帮助</b><div style="font-size:11px;color:#777;margin-top:4px">还款解读 续贷问答</div></div>
@@ -465,6 +551,124 @@
     <section id="page-loan-records" class="page subpage">
       <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-loan')">‹</button><span>我的贷款</span></div>
       <div class="progress-card"><b>2026-2027年生源地助学贷款</b><div style="margin-top:8px;color:#c91823;font-weight:700">¥ 0.00元 | ¥ 5000.00元</div></div>
+    </section>
+
+    <!-- 账户信息 -> 个人信息 -->
+    <section id="page-account-info" class="page subpage">
+      <div class="sub-navbar">
+        <button class="sub-back" onclick="goBack('page-loan')" aria-label="返回">‹</button>
+        <span>个人信息</span>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-label">查看完整数据</span>
+          <label class="info-switch" aria-label="查看完整数据">
+            <input id="full-data-toggle" type="checkbox" checked onchange="toggleFullData(this.checked)" />
+            <span class="info-slider"></span>
+          </label>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">姓名<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span id="val-name" class="info-val">吴紫悦</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">身份证号<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span id="val-idcard" class="info-val">341222200609118469</span>
+          </div>
+        </div>
+
+        <div class="info-row" onclick="showToast('国籍：中国')">
+          <span class="info-label">国籍<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span class="info-val">中国</span>
+            <span class="info-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="info-row" onclick="showToast('证件类型：居民身份证')">
+          <span class="info-label">证件类型</span>
+          <div class="info-val-wrap">
+            <span class="info-val">居民身份证</span>
+            <span class="info-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="info-row" onclick="showToast('身份证有效起始日期：2024年6月16日')">
+          <span class="info-label">身份证有效起始日期<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span class="info-val">2024年6月16日</span>
+            <span class="info-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="info-row" onclick="showToast('身份证有效截止日期：2034年6月16日')">
+          <span class="info-label">身份证有效截止日期<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span class="info-val">2034年6月16日</span>
+            <span class="info-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="info-row" onclick="showToast('户口性质：农业户口')">
+          <span class="info-label">户口性质<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span class="info-val">农业户口</span>
+            <span class="info-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="info-row" onclick="showToast('民族：汉族')">
+          <span class="info-label">民族<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span class="info-val">汉族</span>
+            <span class="info-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="info-row" onclick="showToast('性别：女')">
+          <span class="info-label">性别<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span class="info-val muted">女</span>
+            <span class="info-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="info-row" onclick="showToast('婚姻状况：未婚')">
+          <span class="info-label">婚姻状况<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span class="info-val">未婚</span>
+            <span class="info-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="info-row" onclick="showToast('职业：学生')">
+          <span class="info-label">职业<span class="req-star">*</span></span>
+          <div class="info-val-wrap">
+            <span class="info-val muted">学生</span>
+            <span class="info-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="info-addr-section">
+          <div class="info-addr-title">户籍地址<span class="req-star">*</span></div>
+          <div class="info-addr-box" onclick="showToast('省、市、区：安徽省 阜阳市 太和县')">
+            <div class="info-addr-region">
+              <span class="lbl">省、市、区</span>
+              <span class="val">安徽省 阜阳市 太和县</span>
+            </div>
+            <span class="info-arrow">›</span>
+          </div>
+          <div class="info-addr-box" onclick="showToast('详细地址：安徽省太和县阮桥镇青春村委会吴寨170号')">
+            <div id="val-addr" class="info-addr-detail">安徽省太和县阮桥镇青春村委会吴寨170号</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 逾期记录 -->
@@ -592,6 +796,22 @@
       window.scrollTo(0, 0);
     }
     function goBack(id) { switchTab(id || 'page-loan'); }
+    function toggleFullData(checked) {
+      const nameEl = document.getElementById('val-name');
+      const idEl = document.getElementById('val-idcard');
+      const addrEl = document.getElementById('val-addr');
+      if (checked) {
+        nameEl.textContent = '吴紫悦';
+        idEl.textContent = '341222200609118469';
+        addrEl.textContent = '安徽省太和县阮桥镇青春村委会吴寨170号';
+        showToast('已显示完整数据');
+      } else {
+        nameEl.textContent = '吴*悦';
+        idEl.textContent = '341222********8469';
+        addrEl.textContent = '安徽省太和县阮桥镇青春村委会吴寨***';
+        showToast('已开启脱敏显示');
+      }
+    }
     let timer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');

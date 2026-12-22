@@ -131,11 +131,11 @@
     .tl-item:last-child { border-left-color: transparent; }
     .tl-dot { position: absolute; left: -12px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #c91823; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
 
-    /* 逾期记录页（贴合截图样式） */
+    /* 逾期记录页（顶栏与首页统一为 #c91823） */
     #page-overdue { background: #f4f5f7; padding-bottom: 76px; }
     .od-topbar {
       height: 52px;
-      background: #4f79c9;
+      background: #c91823;
       color: #fff;
       display: flex;
       align-items: center;
@@ -198,12 +198,12 @@
       box-shadow: 0 6px 14px rgba(214,27,44,0.22);
     }
     .od-plan-link {
-      text-align: center; color: #3d6396; font-size: 16px; font-weight: 500;
+      text-align: center; color: #c91823; font-size: 16px; font-weight: 500;
       cursor: pointer; padding: 4px 0;
     }
     .od-repay-box { background: #fff; padding: 16px 18px 18px; }
     .od-sec-hd { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: #222; margin-bottom: 12px; }
-    .od-sec-bar { width: 4px; height: 17px; border-radius: 2px; background: #4f79c9; }
+    .od-sec-bar { width: 4px; height: 17px; border-radius: 2px; background: #c91823; }
     .od-repay-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 16px; }
     .od-repay-row .k { color: #555; }
     .od-repay-row .v { color: #222; font-weight: 500; }
@@ -461,13 +461,13 @@
       </div>
     </section>
 
-    <!-- 贷款记录 / 逾期记录 / 帮助页 -->
+    <!-- 贷款记录 -->
     <section id="page-loan-records" class="page subpage">
       <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-loan')">‹</button><span>我的贷款</span></div>
       <div class="progress-card"><b>2026-2027年生源地助学贷款</b><div style="margin-top:8px;color:#c91823;font-weight:700">¥ 0.00元 | ¥ 5000.00元</div></div>
     </section>
 
-    <!-- 逾期记录（完整还原截图） -->
+    <!-- 逾期记录 -->
     <section id="page-overdue" class="page">
       <div class="od-topbar">
         <button class="od-back" onclick="goBack('page-loan')" aria-label="返回">‹</button>
@@ -513,7 +513,7 @@
 
       <div id="od-bottom-bar" class="od-bottom-bar hidden">
         <div class="od-b-item" onclick="showToast('查看还款明细')">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b7bb8" stroke-width="1.8">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c91823" stroke-width="1.8">
             <rect x="5" y="3" width="14" height="18" rx="2"/>
             <line x1="8.5" y1="8.5" x2="15.5" y2="8.5"/>
             <line x1="8.5" y1="12.5" x2="15.5" y2="12.5"/>
@@ -522,22 +522,22 @@
           <span>还款明细</span>
         </div>
         <div class="od-b-item" onclick="openSubpage('page-repay-help')">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b7bb8" stroke-width="1.8">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c91823" stroke-width="1.8">
             <rect x="3" y="5" width="18" height="16" rx="2"/>
             <line x1="3" y1="10" x2="21" y2="10"/>
             <line x1="8" y1="3" x2="8" y2="7"/>
             <line x1="16" y1="3" x2="16" y2="7"/>
-            <circle cx="8" cy="14.5" r="1" fill="#5b7bb8"/>
-            <circle cx="12" cy="14.5" r="1" fill="#5b7bb8"/>
-            <circle cx="16" cy="14.5" r="1" fill="#5b7bb8"/>
+            <circle cx="8" cy="14.5" r="1" fill="#c91823"/>
+            <circle cx="12" cy="14.5" r="1" fill="#c91823"/>
+            <circle cx="16" cy="14.5" r="1" fill="#c91823"/>
           </svg>
           <span>还款计划</span>
         </div>
         <div class="od-b-item" onclick="showToast('常见问题：逾期后可通过云闪付或代理结算机构还款')">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b7bb8" stroke-width="1.8">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c91823" stroke-width="1.8">
             <circle cx="12" cy="12" r="9"/>
             <path d="M9.8 9.2a2.4 2.4 0 014.4 1.3c0 1.8-2.2 2.2-2.2 3.8"/>
-            <circle cx="12" cy="17.2" r="1" fill="#5b7bb8"/>
+            <circle cx="12" cy="17.2" r="1" fill="#c91823"/>
           </svg>
           <span>常见问题</span>
         </div>

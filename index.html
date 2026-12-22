@@ -3,203 +3,350 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="color-scheme" content="light" />
-  <meta name="supported-color-schemes" content="light" />
+  <meta name="color-scheme" content="light only" />
   <title>国家开发银行助学贷款</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      background: #f2f3f5 !important;
-      color: #222 !important;
-      color-scheme: light !important;
+    :root { color-scheme: light only; }
+    body {
+      background: #f2f3f5;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
-      display: flex; justify-content: center; min-height: 100vh;
+      color: #222;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
     }
     .app-shell {
-      width: 100%; max-width: 430px; min-height: 100vh;
-      background: #fff !important; position: relative;
-      box-shadow: 0 0 24px rgba(0, 0, 0, 0.08); overflow-x: hidden;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: #fff;
+      position: relative;
+      box-shadow: 0 0 24px rgba(0,0,0,0.08);
+      overflow-x: hidden;
     }
-    .page { display: none; min-height: 100vh; padding-bottom: 72px; background: #fff !important; }
+    .page { display: none; min-height: 100vh; padding-bottom: 72px; background: #fff; }
     .page.active { display: block; }
-    .subpage { padding-bottom: 28px; background: #fff !important; }
+    .subpage { padding-bottom: 28px; }
 
-    /* 首页 */
+    /* 首页顶部 */
     .home-header {
-      background: #c91823 !important; color: #fff !important;
-      padding: 12px 16px 68px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
+      background: #c91823;
+      color: #fff;
+      padding: 12px 16px 68px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
     }
-    .home-topbar { display: flex; justify-content: space-between; align-items: center; font-size: 15px; margin-bottom: 8px; }
+    .home-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
     .topbar-icons { display: flex; gap: 14px; align-items: center; }
-    .icon-btn { background: none; border: none; color: #fff !important; cursor: pointer; display: inline-flex; padding: 2px; }
+    .icon-btn { background: none; border: none; color: #fff; cursor: pointer; display: inline-flex; padding: 2px; }
     .cdb-brand { display: flex; align-items: center; justify-content: center; gap: 8px; }
     .cdb-cn { font-size: 21px; font-weight: 700; letter-spacing: 1px; line-height: 1.1; }
     .cdb-en { font-size: 8px; letter-spacing: 0.6px; opacity: 0.92; margin-top: 2px; }
 
+    /* Banner */
     .home-banner {
-      margin: -50px 14px 14px; border-radius: 14px; height: 164px;
-      background: linear-gradient(135deg, #f3a683 0%, #f7d697 52%, #f4b7b2 100%) !important;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #fff !important; box-shadow: 0 6px 16px rgba(201, 24, 35, 0.14);
+      margin: -50px 14px 14px;
+      border-radius: 14px;
+      height: 164px;
+      background: linear-gradient(135deg, #f3a683 0%, #f7d697 52%, #f4b7b2 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(201,24,35,0.14);
     }
-    .home-banner h2 { font-size: 30px; letter-spacing: 4px; text-shadow: 0 2px 6px rgba(165, 70, 25, 0.28); }
-    .home-banner p { font-size: 16px; letter-spacing: 3px; margin-top: 6px; text-shadow: 0 1px 4px rgba(165, 70, 25, 0.22); }
+    .home-banner h2 { position: relative; z-index: 1; font-size: 30px; letter-spacing: 4px; text-shadow: 0 2px 6px rgba(165,70,25,0.28); }
+    .home-banner p { position: relative; z-index: 1; font-size: 16px; letter-spacing: 3px; margin-top: 6px; text-shadow: 0 1px 4px rgba(165,70,25,0.22); }
 
+    /* 三宫格 */
     .home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px; }
-    .card-3 {
-      border-radius: 10px; padding: 14px 10px 12px; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 142px;
-    }
-    .c3-flow { background: #fbf1e6 !important; }
-    .c3-info { background: #fceef0 !important; }
-    .c3-apply { background: #edf4fc !important; }
-    .card-3 .t { font-size: 16px; font-weight: 700; color: #222 !important; margin-bottom: 6px; }
-    .card-3 .s { font-size: 12px; color: #8c8c8c !important; line-height: 1.55; }
+    .card-3 { border-radius: 10px; padding: 14px 10px 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 142px; }
+    .c3-flow { background: #fbf1e6; }
+    .c3-info { background: #fceef0; }
+    .c3-apply { background: #edf4fc; }
+    .card-3 .t { font-size: 16px; font-weight: 700; color: #222; margin-bottom: 6px; }
+    .card-3 .s { font-size: 12px; color: #8c8c8c; line-height: 1.55; }
     .card-3-bot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 10px; }
-    .card-3-img { width: 46px; height: 42px; object-fit: contain; border-radius: 6px; }
-    .chev { color: #555 !important; font-size: 18px; line-height: 1; }
+    .chev { color: #555; font-size: 18px; line-height: 1; }
 
+    /* 公告 */
     .notice-bar {
-      margin: 12px; padding: 11px 12px; background: #fdf6ec !important; border-radius: 8px;
-      display: flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer;
+      margin: 12px;
+      padding: 11px 12px;
+      background: #fdf6ec;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      cursor: pointer;
     }
-    .notice-tag { color: #b86a1f !important; font-weight: 700; flex-shrink: 0; }
-    .notice-text { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #222 !important; }
+    .notice-tag { color: #b86a1f; font-weight: 700; flex-shrink: 0; }
+    .notice-text { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #222; }
 
-    .sec-title { padding: 4px 14px 10px; font-size: 16px; font-weight: 700; color: #222 !important; }
+    /* 快捷服务 */
+    .sec-title { padding: 4px 14px 10px; font-size: 16px; font-weight: 700; color: #222; }
     .quick-list { padding: 0 12px; display: flex; flex-direction: column; gap: 10px; }
     .quick-item { border-radius: 10px; padding: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .q-pink { background: #fcf1f1 !important; }
-    .q-orange { background: #fdf4e5 !important; }
-    .q-green { background: #e8f6f0 !important; }
-    .quick-img { width: 44px; height: 40px; object-fit: contain; border-radius: 6px; flex-shrink: 0; }
+    .q-pink { background: #fcf1f1; }
+    .q-orange { background: #fdf4e5; }
+    .q-green { background: #e8f6f0; }
     .q-info { flex: 1; }
-    .q-info .t { font-size: 15px; font-weight: 600; color: #222 !important; margin-bottom: 3px; }
-    .q-info .d { font-size: 12px; color: #888 !important; }
-    .q-btn { border: none; border-radius: 16px; padding: 6px 14px; color: #fff !important; font-size: 12px; cursor: pointer; }
+    .q-info .t { font-size: 15px; font-weight: 600; color: #222; margin-bottom: 3px; }
+    .q-info .d { font-size: 12px; color: #888; }
+    .q-btn { border: none; border-radius: 16px; padding: 6px 14px; color: #fff; font-size: 12px; cursor: pointer; }
 
     /* 底部导航 */
     .tab-bar {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 430px; height: 60px; background: #fff !important;
+      width: 100%; max-width: 430px; height: 60px; background: #fff;
       border-top: 1px solid #efefef; display: flex; z-index: 100;
     }
     .tab-bar.hidden { display: none; }
-    .tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #666 !important; cursor: pointer; gap: 3px; }
-    .tab-item.active { color: #c91823 !important; font-weight: 600; }
+    .tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #666; cursor: pointer; gap: 3px; }
+    .tab-item.active { color: #c91823; font-weight: 600; }
 
-    /* 其余页面复用 */
-    .loan-header { background: linear-gradient(180deg, #b8141c 0%, #d41c24 100%) !important; color: #fff !important; text-align: center; padding: 20px 16px 56px; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
-    .loan-header .h-amount { font-size: 38px; font-weight: 600; margin: 10px 0 4px; }
-    .loan-shortcuts { margin: -34px 12px 14px; background: #fff !important; border-radius: 12px; padding: 16px 8px; display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
-    .loan-shortcut-item { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
-    .loan-service-box { margin: 0 12px; background: #fff !important; border-radius: 12px; padding: 14px; }
-    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .service-card { border-radius: 10px; padding: 14px 12px; cursor: pointer; background: #f7f8fa !important; }
-    .mine-header { background: linear-gradient(180deg, #b8141c 0%, #d41c24 100%) !important; color: #fff !important; padding: 20px 18px 46px; display: flex; align-items: center; gap: 14px; font-size: 20px; }
-    .mine-row { margin: 8px 12px; background: #fff !important; border: 1px solid #f0f0f0; border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; cursor: pointer; }
-    .sub-navbar { height: 48px; background: #fff !important; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #f0f0f0; font-size: 16px; font-weight: 600; }
-    .sub-back { position: absolute; left: 14px; font-size: 22px; cursor: pointer; padding: 4px 8px; }
-    .progress-card { margin: 14px 12px; background: #fff !important; border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
-    .tl-item { position: relative; padding: 0 0 22px 28px; border-left: 2px solid #c81623; margin-left: 8px; }
+    /* 其他页面精简样式 */
+    .sub-navbar { height: 48px; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #f0f0f0; font-size: 16px; font-weight: 600; }
+    .sub-back { position: absolute; left: 12px; background: none; border: none; color: #222; cursor: pointer; padding: 6px; }
+    .loan-head { background: #c91823; color: #fff; text-align: center; padding: 20px 16px 56px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+    .loan-amt { font-size: 38px; font-weight: 600; margin: 10px 0 4px; }
+    .loan-box { margin: -32px 12px 12px; background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .loan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .loan-card { background: #f8f9fb; border-radius: 10px; padding: 14px; cursor: pointer; }
+    .mine-head { background: #c91823; color: #fff; padding: 22px 18px 44px; display: flex; align-items: center; gap: 12px; font-size: 20px; }
+    .mine-row { margin: 8px 12px; background: #fff; border: 1px solid #f1f1f1; border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; cursor: pointer; }
+    .progress-card { margin: 14px 12px; background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .tl-item { position: relative; padding: 0 0 24px 32px; border-left: 2px solid #c91823; margin-left: 10px; }
     .tl-item:last-child { border-left-color: transparent; }
-    .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,0.82); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; z-index: 999; display: none; }
+    .tl-dot { position: absolute; left: -12px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #c91823; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; z-index: 999; display: none; }
   </style>
 </head>
 <body>
   <div class="app-shell">
+    <!-- 首页 -->
     <section id="page-home" class="page active">
       <div class="home-header">
         <div class="home-topbar">
           <button class="icon-btn" onclick="showToast('已退出登录')">退出</button>
           <div class="topbar-icons">
+            <!-- 细线耳机 -->
             <button class="icon-btn" onclick="showToast('正在连接在线客服')" aria-label="客服">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 13v4a2 2 0 002 2h1v-6H6a2 2 0 00-2 2zM20 13v4a2 2 0 01-2 2h-1v-6h1a2 2 0 012 2z"/><path d="M4 13a8 8 0 0116 0"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
+                <path d="M4 13v4a2 2 0 002 2h1v-6H6a2 2 0 00-2 2zM20 13v4a2 2 0 01-2 2h-1v-6h1a2 2 0 012 2z"/>
+                <path d="M4 13a8 8 0 0116 0"/>
+              </svg>
             </button>
+            <!-- 细线信封 -->
             <button class="icon-btn" onclick="showToast('暂无新消息')" aria-label="消息">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 6.5L20.5 6"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
+                <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+                <path d="M3.5 6l8.5 6.5L20.5 6"/>
+              </svg>
             </button>
           </div>
         </div>
         <div class="cdb-brand">
-          <svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="#fff"/><path d="M6 26V6h20v5.5H11.5V26H6z" fill="#c91823"/><rect x="17.5" y="17.5" width="8.5" height="8.5" fill="#c91823"/></svg>
-          <div><div class="cdb-cn">国家开发银行</div><div class="cdb-en">CHINA DEVELOPMENT BANK</div></div>
+          <svg width="30" height="30" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="3" fill="#fff"/>
+            <path d="M6 26V6h20v5.5H11.5V26H6z" fill="#c91823"/>
+            <rect x="17.5" y="17.5" width="8.5" height="8.5" fill="#c91823"/>
+          </svg>
+          <div>
+            <div class="cdb-cn">国家开发银行</div>
+            <div class="cdb-en">CHINA DEVELOPMENT BANK</div>
+          </div>
         </div>
       </div>
 
-      <div class="home-banner"><h2>助学贷款</h2><p>助力圆梦</p></div>
+      <div class="home-banner">
+        <svg viewBox="0 0 400 164" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+          <defs>
+            <linearGradient id="bgSky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f5b38c"/>
+              <stop offset="55%" stop-color="#f7d598"/>
+              <stop offset="100%" stop-color="#f5bab7"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="164" fill="url(#bgSky)"/>
+          <path d="M0 130 Q95 98 200 128 T400 112 L400 164 L0 164 Z" fill="#fff" fill-opacity="0.32"/>
+          <path d="M295 45h38v88h-38z" fill="#fff" fill-opacity="0.24"/>
+          <path d="M342 68h28v65h-28z" fill="#fff" fill-opacity="0.2"/>
+        </svg>
+        <h2>助学贷款</h2>
+        <p>助力圆梦</p>
+      </div>
 
       <div class="home-grid">
+        <!-- 贷款流程：回执文档 + 圆圈 -->
         <div class="card-3 c3-flow" onclick="showToast('贷款流程：必备材料 / 贷款回执')">
-          <div><div class="t">贷款流程</div><div class="s">必备材料<br/>贷款回执</div></div>
+          <div>
+            <div class="t">贷款流程</div>
+            <div class="s">必备材料<br/>贷款回执</div>
+          </div>
           <div class="card-3-bot">
-            <img class="card-3-img" src="./assets/ic-flow.png" alt="贷款流程" onerror="this.style.display='none'" />
+            <svg width="46" height="44" viewBox="0 0 48 46">
+              <defs>
+                <linearGradient id="docGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8b26a"/>
+                  <stop offset="100%" stop-color="#e98438"/>
+                </linearGradient>
+              </defs>
+              <rect x="6" y="4" width="26" height="34" rx="4" fill="url(#docGrad)"/>
+              <line x1="12" y1="13" x2="26" y2="13" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="12" y1="20" x2="24" y2="20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="33" cy="33" r="9.5" fill="#fff" stroke="#ee8c3d" stroke-width="3.2"/>
+            </svg>
             <span class="chev">›</span>
           </div>
         </div>
+
+        <!-- 完善资料：剪贴板 + 铅笔 -->
         <div class="card-3 c3-info" onclick="showToast('完善资料：个人信息 / 就学信息')">
-          <div><div class="t">完善资料</div><div class="s">个人信息<br/>就学信息</div></div>
+          <div>
+            <div class="t">完善资料</div>
+            <div class="s">个人信息<br/>就学信息</div>
+          </div>
           <div class="card-3-bot">
-            <img class="card-3-img" src="./assets/ic-info.png" alt="完善资料" onerror="this.style.display='none'" />
+            <svg width="46" height="44" viewBox="0 0 48 46">
+              <defs>
+                <linearGradient id="padGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f58b8b"/>
+                  <stop offset="100%" stop-color="#e36464"/>
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="25" height="31" rx="4" fill="url(#padGrad)"/>
+              <rect x="15" y="4" width="11" height="6" rx="2.5" fill="#d45555"/>
+              <line x1="14" y1="19" x2="27" y2="19" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="14" y1="26" x2="24" y2="26" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M29 35l11-11 4 4-11 11-5 1 1-5z" fill="#f7b731"/>
+            </svg>
             <span class="chev">›</span>
           </div>
         </div>
+
+        <!-- 申请贷款：钱袋 + ¥ -->
         <div class="card-3 c3-apply" onclick="openSubpage('page-apply-progress')">
-          <div><div class="t">申请贷款</div><div class="s">首次申请<br/>续贷申请</div></div>
+          <div>
+            <div class="t">申请贷款</div>
+            <div class="s">首次申请<br/>续贷申请</div>
+          </div>
           <div class="card-3-bot">
-            <img class="card-3-img" src="./assets/ic-apply.png" alt="申请贷款" onerror="this.style.display='none'" />
+            <svg width="46" height="44" viewBox="0 0 48 46">
+              <defs>
+                <linearGradient id="bagGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5da5f8"/>
+                  <stop offset="100%" stop-color="#2f79d8"/>
+                </linearGradient>
+              </defs>
+              <path d="M18 13h12l7 21a5 5 0 01-4.8 6.5H15.8A5 5 0 0111 34l7-21z" fill="url(#bagGrad)"/>
+              <rect x="17" y="7" width="14" height="5.5" rx="2.5" fill="#3a82e0"/>
+              <text x="24" y="32" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">¥</text>
+            </svg>
             <span class="chev">›</span>
           </div>
         </div>
       </div>
 
       <div class="notice-bar" onclick="showToast('公告：国家开发银行关于落实中国人民银行有关政策的通知')">
-        <span class="notice-tag">公告</span><span class="notice-text">国家开发银行关于落实中国人民银...</span><span style="color:#555">›</span>
+        <span class="notice-tag">公告</span>
+        <span class="notice-text">国家开发银行关于落实中国人民银...</span>
+        <span style="color:#555">›</span>
       </div>
 
       <div class="sec-title">快捷服务</div>
       <div class="quick-list">
         <div class="quick-item q-pink" onclick="openSubpage('page-apply-progress')">
-          <img class="quick-img" src="./assets/ic-search.png" alt="申请进度查询" onerror="this.style.display='none'" />
-          <div class="q-info"><div class="t">申请进度查询</div><div class="d">快速查看贷款申请最新进度</div></div>
+          <!-- 无圆角裁切：放大镜 -->
+          <svg width="44" height="40" viewBox="0 0 44 40">
+            <circle cx="20" cy="19" r="11.5" fill="#d95d57"/>
+            <circle cx="20" cy="19" r="6.8" fill="#fcf1f1"/>
+            <path d="M27.5 26.5L38 37" stroke="#c84b45" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>
+          <div class="q-info">
+            <div class="t">申请进度查询</div>
+            <div class="d">快速查看贷款申请最新进度</div>
+          </div>
           <button class="q-btn" style="background:#b92828">去查看</button>
         </div>
+
         <div class="quick-item q-orange" onclick="showToast('共同借款人远程授权')">
-          <img class="quick-img" src="./assets/ic-user.png" alt="共同借款人远程授权" onerror="this.style.display='none'" />
-          <div class="q-info"><div class="t">共同借款人远程授权</div><div class="d">修改信息 发送链接 查询进度</div></div>
+          <!-- 无圆角裁切：人物半身 + 小标 -->
+          <svg width="44" height="40" viewBox="0 0 44 40">
+            <circle cx="21" cy="13.5" r="7.5" fill="#f5a43e"/>
+            <path d="M7 38c0-7.5 6.3-12.5 14-12.5S35 30.5 35 38" fill="#f5a43e"/>
+            <circle cx="32" cy="31" r="6.5" fill="#e87c24"/>
+            <text x="32" y="34" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">¥</text>
+          </svg>
+          <div class="q-info">
+            <div class="t">共同借款人远程授权</div>
+            <div class="d">修改信息 发送链接 查询进度</div>
+          </div>
           <button class="q-btn" style="background:#f5a43e">去查看</button>
         </div>
+
         <div class="quick-item q-green" onclick="openSubpage('page-repay-help')">
-          <img class="quick-img" src="./assets/ic-cal.png" alt="还款指南" onerror="this.style.display='none'" />
-          <div class="q-info"><div class="t">还款指南</div><div class="d">还款计划 应还金额</div></div>
+          <!-- 无圆角裁切：日历 + 小钟 -->
+          <svg width="44" height="40" viewBox="0 0 44 40">
+            <rect x="7" y="9" width="25" height="25" rx="3" fill="#67b894"/>
+            <rect x="7" y="9" width="25" height="7" rx="2" fill="#4aa07a"/>
+            <circle cx="15" cy="23" r="1.8" fill="#fff"/><circle cx="21" cy="23" r="1.8" fill="#fff"/><circle cx="27" cy="23" r="1.8" fill="#fff"/>
+            <circle cx="15" cy="29" r="1.8" fill="#fff"/><circle cx="21" cy="29" r="1.8" fill="#fff"/>
+            <circle cx="32" cy="30" r="7.5" fill="#e8f6f0" stroke="#4aa07a" stroke-width="2.2"/>
+            <path d="M32 26.5V30l2.5 1.8" fill="none" stroke="#4aa07a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="q-info">
+            <div class="t">还款指南</div>
+            <div class="d">还款计划 应还金额</div>
+          </div>
           <button class="q-btn" style="background:#56a884">去查看</button>
         </div>
       </div>
     </section>
 
+    <!-- 贷款页 -->
     <section id="page-loan" class="page">
-      <div class="loan-header"><div>我的贷款</div><div class="h-amount">¥5000.00</div><div style="font-size:13px;opacity:0.9">未还本金总计 (元)</div></div>
-      <div class="loan-shortcuts">
-        <div class="loan-shortcut-item" onclick="openSubpage('page-loan-records')"><b>¥</b><span>贷款记录</span></div>
-        <div class="loan-shortcut-item" onclick="openSubpage('page-apply-progress')"><b>»</b><span>申请进度</span></div>
-        <div class="loan-shortcut-item" onclick="showToast('暂无已还款记录')"><b>▣</b><span>还款记录</span></div>
+      <div class="loan-head">
+        <div>我的贷款</div>
+        <div class="loan-amt">¥5000.00</div>
+        <div style="font-size:13px;opacity:0.9">未还本金总计 (元)</div>
       </div>
-      <div class="loan-service-box">
-        <h3>贷款服务</h3>
-        <div class="service-grid">
-          <div class="service-card" onclick="openSubpage('page-apply-progress')"><b>贷款申请</b><div style="font-size:11px;color:#777">完善资料 在线申请</div></div>
-          <div class="service-card" onclick="showToast('本金延期在线办理')"><b>本金延期</b><div style="font-size:11px;color:#777">在线申请 快速办理</div></div>
-          <div class="service-card" onclick="openSubpage('page-overdue')"><b>逾期记录</b><div style="font-size:11px;color:#777">及时还款 避免逾期</div></div>
-          <div class="service-card" onclick="showToast('账户信息查询')"><b>账户信息</b><div style="font-size:11px;color:#777">随时掌握账户信息</div></div>
-          <div class="service-card" onclick="openSubpage('page-repay-help')"><b>还款帮助</b><div style="font-size:11px;color:#777">还款账单 续贷问答</div></div>
-          <div class="service-card" onclick="openSubpage('page-repay-help')"><b>随时还款帮助</b><div style="font-size:11px;color:#777">还款解读 操作解答</div></div>
-          <div class="service-card" onclick="openSubpage('page-renew-help')"><b>续贷帮助</b><div style="font-size:11px;color:#777">还款解读 续贷问答</div></div>
+      <div class="loan-box">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-bottom:14px;border-bottom:1px solid #f2f2f2;font-size:13px">
+          <div style="cursor:pointer" onclick="openSubpage('page-loan-records')">贷款记录</div>
+          <div style="cursor:pointer" onclick="openSubpage('page-apply-progress')">申请进度</div>
+          <div style="cursor:pointer" onclick="showToast('暂无已还款记录')">还款记录</div>
+        </div>
+        <div style="font-weight:700;margin-top:12px">贷款服务</div>
+        <div class="loan-grid">
+          <div class="loan-card" onclick="openSubpage('page-apply-progress')"><b>贷款申请</b><div style="font-size:11px;color:#777;margin-top:4px">完善资料 在线申请</div></div>
+          <div class="loan-card" onclick="showToast('本金延期在线办理')"><b>本金延期</b><div style="font-size:11px;color:#777;margin-top:4px">在线申请 快速办理</div></div>
+          <div class="loan-card" onclick="openSubpage('page-overdue')"><b>逾期记录</b><div style="font-size:11px;color:#777;margin-top:4px">及时还款 避免逾期</div></div>
+          <div class="loan-card" onclick="showToast('账户信息查询')"><b>账户信息</b><div style="font-size:11px;color:#777;margin-top:4px">随时掌握账户信息</div></div>
+          <div class="loan-card" onclick="openSubpage('page-repay-help')"><b>还款帮助</b><div style="font-size:11px;color:#777;margin-top:4px">还款账单 续贷问答</div></div>
+          <div class="loan-card" onclick="openSubpage('page-repay-help')"><b>随时还款帮助</b><div style="font-size:11px;color:#777;margin-top:4px">还款解读 操作解答</div></div>
+          <div class="loan-card" onclick="openSubpage('page-renew-help')"><b>续贷帮助</b><div style="font-size:11px;color:#777;margin-top:4px">还款解读 续贷问答</div></div>
         </div>
       </div>
     </section>
 
+    <!-- 我的页 -->
     <section id="page-mine" class="page">
-      <div class="mine-header"><div style="width:48px;height:48px;border-radius:50%;background:#fff;color:#c91823;display:flex;align-items:center;justify-content:center;font-weight:700">吴</div><div>你好,吴*悦!</div></div>
+      <div class="mine-head">
+        <div style="width:48px;height:48px;border-radius:50%;background:#fff;color:#c91823;display:flex;align-items:center;justify-content:center;font-weight:700">吴</div>
+        <div>你好,吴*悦!</div>
+      </div>
       <div class="mine-row" onclick="showToast('资料修改')"><span>资料修改</span><span>›</span></div>
       <div class="mine-row" onclick="showToast('毕业确认')"><span>毕业确认</span><span>›</span></div>
       <div class="mine-row" onclick="showToast('资助中心查询')"><span>资助中心查询</span><span>›</span></div>
@@ -208,38 +355,60 @@
       <div class="mine-row" onclick="showToast('已安全退出')"><span>安全退出</span><span>›</span></div>
     </section>
 
+    <!-- 贷款申请进度 -->
     <section id="page-apply-progress" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>贷款申请进度</span></div>
+      <div class="sub-navbar">
+        <button class="sub-back" onclick="goBack('page-loan')">‹</button>
+        <span>贷款申请进度</span>
+      </div>
       <div class="progress-card">
-        <div style="display:flex;justify-content:space-between;margin-bottom:18px"><span style="background:#c91823;color:#fff;padding:2px 10px;border-radius:12px;font-size:12px">生源地</span><b>2026-2027学年</b><span style="background:#fdeceb;color:#c91823;padding:2px 10px;border-radius:12px;font-size:12px">审核中</span></div>
-        <div class="tl-item">在线提交</div><div class="tl-item">已远程受理</div>
-        <div class="tl-item">生成电子合同<div style="color:#c91823;font-size:13px" onclick="showToast('下载电子合同')">下载电子合同</div></div>
-        <div class="tl-item">受理证明已盖章<div style="color:#c91823;font-size:13px" onclick="showToast('下载受理证明')">下载受理证明</div></div>
-        <div class="tl-item">开行审批中</div><div class="tl-item">审批通过</div><div class="tl-item">已发放</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <span style="background:#c91823;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px">生源地</span>
+          <b>2026-2027学年</b>
+          <span style="background:#fdeceb;color:#c91823;padding:3px 10px;border-radius:12px;font-size:12px">审核中</span>
+        </div>
+        <div class="tl-item"><div class="tl-dot">✓</div>在线提交</div>
+        <div class="tl-item"><div class="tl-dot">✓</div>已远程受理</div>
+        <div class="tl-item"><div class="tl-dot">✓</div>生成电子合同<div style="color:#c91823;font-size:13px;cursor:pointer" onclick="showToast('下载电子合同')">下载电子合同</div></div>
+        <div class="tl-item"><div class="tl-dot">✓</div>受理证明已盖章<div style="color:#c91823;font-size:13px;cursor:pointer" onclick="showToast('下载受理证明')">下载受理证明</div></div>
+        <div class="tl-item"><div class="tl-dot">✓</div>开行审批中</div>
+        <div class="tl-item"><div class="tl-dot">✓</div>审批通过</div>
+        <div class="tl-item"><div class="tl-dot">✓</div>已发放</div>
       </div>
     </section>
 
+    <!-- 贷款记录 / 逾期记录 / 帮助页 -->
     <section id="page-loan-records" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>我的贷款</span></div>
+      <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-loan')">‹</button><span>我的贷款</span></div>
       <div class="progress-card"><b>2026-2027年生源地助学贷款</b><div style="margin-top:8px;color:#c91823;font-weight:700">¥ 0.00元 | ¥ 5000.00元</div></div>
     </section>
     <section id="page-overdue" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>国家开发银行助学贷款</span></div>
+      <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-loan')">‹</button><span>国家开发银行助学贷款</span></div>
       <div class="progress-card" style="text-align:center"><div style="color:#c91823;font-weight:700">账户已逾期</div><div style="font-size:34px;font-weight:700;color:#c91823;margin:10px 0">¥ 5,000.00</div><div>逾期天数：1 天</div></div>
     </section>
     <section id="page-repay-help" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>到期还款帮助</span></div>
+      <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-loan')">‹</button><span>到期还款帮助</span></div>
       <div class="progress-card" style="line-height:1.8;font-size:14px">1. 年底到期本息还款时间：2025年11月10日至12月20日。<br/>2. 可通过云闪付小程序或代理结算机构 APP 还款。</div>
     </section>
     <section id="page-renew-help" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>续贷帮助</span></div>
+      <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-loan')">‹</button><span>续贷帮助</span></div>
       <div class="progress-card" style="line-height:1.8;font-size:14px">提供现场办理与线上办理两种方式。</div>
     </section>
 
+    <!-- 底部导航 -->
     <nav id="tab-bar" class="tab-bar">
-      <div class="tab-item active" data-target="page-home" onclick="switchTab('page-home')"><span>首页</span></div>
-      <div class="tab-item" data-target="page-loan" onclick="switchTab('page-loan')"><span>贷款</span></div>
-      <div class="tab-item" data-target="page-mine" onclick="switchTab('page-mine')"><span>我的</span></div>
+      <div class="tab-item active" data-t="page-home" onclick="switchTab('page-home')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+        <span>首页</span>
+      </div>
+      <div class="tab-item" data-t="page-loan" onclick="switchTab('page-loan')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span>贷款</span>
+      </div>
+      <div class="tab-item" data-t="page-mine" onclick="switchTab('page-mine')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>我的</span>
+      </div>
     </nav>
     <div id="toast" class="toast"></div>
   </div>
@@ -249,7 +418,7 @@
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       document.getElementById('tab-bar').classList.remove('hidden');
-      document.querySelectorAll('.tab-item').forEach(t => t.classList.toggle('active', t.dataset.target === id));
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.toggle('active', t.dataset.t === id));
       window.scrollTo(0, 0);
     }
     function openSubpage(id) {

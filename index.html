@@ -130,6 +130,98 @@
     .tl-item { position: relative; padding: 0 0 24px 32px; border-left: 2px solid #c91823; margin-left: 10px; }
     .tl-item:last-child { border-left-color: transparent; }
     .tl-dot { position: absolute; left: -12px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #c91823; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+    /* 逾期记录页（贴合截图样式） */
+    #page-overdue { background: #f4f5f7; padding-bottom: 76px; }
+    .od-topbar {
+      height: 52px;
+      background: #4f79c9;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .od-back {
+      background: none; border: none; color: #fff; font-size: 26px; line-height: 1;
+      width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .od-title { font-size: 18px; font-weight: 500; letter-spacing: 0.4px; }
+    .od-cs {
+      background: none; border: none; color: #fff; width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .od-alert {
+      background: #f9dfe2;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .od-alert-ico {
+      width: 26px; height: 26px; border-radius: 50%; background: #d62839; color: #fff;
+      font-weight: 700; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .od-alert-t { color: #c81e2b; font-size: 18px; font-weight: 700; line-height: 1.2; }
+    .od-alert-s { color: #c81e2b; font-size: 12px; margin-top: 2px; opacity: 0.92; }
+    .od-main-card {
+      background: #fff;
+      padding: 22px 18px 20px;
+      border-bottom: 10px solid #f4f5f7;
+    }
+    .od-amt-label { text-align: center; color: #555; font-size: 16px; }
+    .od-amt-val { text-align: center; color: #d61b2c; font-size: 46px; font-weight: 700; letter-spacing: 0.5px; margin: 6px 0 4px; line-height: 1.15; }
+    .od-days { text-align: center; color: #555; font-size: 16px; margin-bottom: 20px; }
+    .od-days b { color: #222; font-weight: 700; }
+    .od-kv { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 15px; }
+    .od-kv .k { color: #555; }
+    .od-kv .v { color: #444; font-weight: 500; text-align: right; }
+    .od-status-pill {
+      background: #f9dfe2; color: #d61b2c; font-size: 13px; font-weight: 600;
+      padding: 2px 10px; border-radius: 999px;
+    }
+    .od-repay-btn {
+      margin: 22px 4px 14px;
+      height: 50px;
+      border-radius: 999px;
+      background: #d61b2c;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border: none;
+      width: calc(100% - 8px);
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(214,27,44,0.22);
+    }
+    .od-plan-link {
+      text-align: center; color: #3d6396; font-size: 16px; font-weight: 500;
+      cursor: pointer; padding: 4px 0;
+    }
+    .od-repay-box { background: #fff; padding: 16px 18px 18px; }
+    .od-sec-hd { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: #222; margin-bottom: 12px; }
+    .od-sec-bar { width: 4px; height: 17px; border-radius: 2px; background: #4f79c9; }
+    .od-repay-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 16px; }
+    .od-repay-row .k { color: #555; }
+    .od-repay-row .v { color: #222; font-weight: 500; }
+    .od-repay-row.total .v { color: #d61b2c; font-size: 19px; font-weight: 700; }
+    .od-bottom-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px; height: 64px;
+      background: #fff; border-top: 1px solid #eceef2;
+      display: grid; grid-template-columns: repeat(3, 1fr); z-index: 120;
+    }
+    .od-bottom-bar.hidden { display: none; }
+    .od-b-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 12px; color: #555; cursor: pointer;
+      border-right: 1px solid #f0f1f4;
+    }
+    .od-b-item:last-child { border-right: none; }
+
     .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; z-index: 999; display: none; }
   </style>
 </head>
@@ -141,14 +233,12 @@
         <div class="home-topbar">
           <button class="icon-btn" onclick="showToast('已退出登录')">退出</button>
           <div class="topbar-icons">
-            <!-- 细线耳机 -->
             <button class="icon-btn" onclick="showToast('正在连接在线客服')" aria-label="客服">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
                 <path d="M4 13v4a2 2 0 002 2h1v-6H6a2 2 0 00-2 2zM20 13v4a2 2 0 01-2 2h-1v-6h1a2 2 0 012 2z"/>
                 <path d="M4 13a8 8 0 0116 0"/>
               </svg>
             </button>
-            <!-- 细线信封 -->
             <button class="icon-btn" onclick="showToast('暂无新消息')" aria-label="消息">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
                 <rect x="3" y="5" width="18" height="14" rx="1.5"/>
@@ -189,7 +279,6 @@
       </div>
 
       <div class="home-grid">
-        <!-- 贷款流程：回执文档 + 圆圈 -->
         <div class="card-3 c3-flow" onclick="showToast('贷款流程：必备材料 / 贷款回执')">
           <div>
             <div class="t">贷款流程</div>
@@ -212,7 +301,6 @@
           </div>
         </div>
 
-        <!-- 完善资料：剪贴板 + 铅笔 -->
         <div class="card-3 c3-info" onclick="showToast('完善资料：个人信息 / 就学信息')">
           <div>
             <div class="t">完善资料</div>
@@ -236,7 +324,6 @@
           </div>
         </div>
 
-        <!-- 申请贷款：钱袋 + ¥ -->
         <div class="card-3 c3-apply" onclick="openSubpage('page-apply-progress')">
           <div>
             <div class="t">申请贷款</div>
@@ -268,7 +355,6 @@
       <div class="sec-title">快捷服务</div>
       <div class="quick-list">
         <div class="quick-item q-pink" onclick="openSubpage('page-apply-progress')">
-          <!-- 无圆角裁切：放大镜 -->
           <svg width="44" height="40" viewBox="0 0 44 40">
             <circle cx="20" cy="19" r="11.5" fill="#d95d57"/>
             <circle cx="20" cy="19" r="6.8" fill="#fcf1f1"/>
@@ -282,7 +368,6 @@
         </div>
 
         <div class="quick-item q-orange" onclick="showToast('共同借款人远程授权')">
-          <!-- 无圆角裁切：人物半身 + 小标 -->
           <svg width="44" height="40" viewBox="0 0 44 40">
             <circle cx="21" cy="13.5" r="7.5" fill="#f5a43e"/>
             <path d="M7 38c0-7.5 6.3-12.5 14-12.5S35 30.5 35 38" fill="#f5a43e"/>
@@ -297,7 +382,6 @@
         </div>
 
         <div class="quick-item q-green" onclick="openSubpage('page-repay-help')">
-          <!-- 无圆角裁切：日历 + 小钟 -->
           <svg width="44" height="40" viewBox="0 0 44 40">
             <rect x="7" y="9" width="25" height="25" rx="3" fill="#67b894"/>
             <rect x="7" y="9" width="25" height="7" rx="2" fill="#4aa07a"/>
@@ -382,12 +466,86 @@
       <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-loan')">‹</button><span>我的贷款</span></div>
       <div class="progress-card"><b>2026-2027年生源地助学贷款</b><div style="margin-top:8px;color:#c91823;font-weight:700">¥ 0.00元 | ¥ 5000.00元</div></div>
     </section>
-    <section id="page-overdue" class="page subpage">
-      <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-loan')">‹</button><span>国家开发银行助学贷款</span></div>
-      <div class="progress-card" style="text-align:center"><div style="color:#c91823;font-weight:700">账户已逾期</div><div style="font-size:34px;font-weight:700;color:#c91823;margin:10px 0">¥ 5,000.00</div><div>逾期天数：1 天</div></div>
+
+    <!-- 逾期记录（完整还原截图） -->
+    <section id="page-overdue" class="page">
+      <div class="od-topbar">
+        <button class="od-back" onclick="goBack('page-loan')" aria-label="返回">‹</button>
+        <div class="od-title">国家开发银行助学贷款</div>
+        <button class="od-cs" onclick="showToast('正在连接在线客服')" aria-label="客服">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+            <path d="M4 13v4a2 2 0 002 2h1.5v-6H6a2 2 0 00-2 2zM20 13v4a2 2 0 01-2 2h-1.5v-6H18a2 2 0 012 2z"/>
+            <path d="M4 13a8 8 0 0116 0"/>
+            <path d="M18 19a3 3 0 01-3 2h-2"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="od-alert">
+        <div class="od-alert-ico">!</div>
+        <div>
+          <div class="od-alert-t">账户已逾期</div>
+          <div class="od-alert-s">请尽快还款，避免产生更多逾期费用及不良影响</div>
+        </div>
+      </div>
+
+      <div class="od-main-card">
+        <div class="od-amt-label">逾期金额</div>
+        <div class="od-amt-val">¥ 5,000.00</div>
+        <div class="od-days">逾期天数：<b>1</b> 天</div>
+
+        <div class="od-kv"><span class="k">贷款合同编号</span><span class="v">DF2023********1234</span></div>
+        <div class="od-kv"><span class="k">贷款类型</span><span class="v">国家助学贷款（生源地）</span></div>
+        <div class="od-kv"><span class="k">当前状态</span><span class="v"><span class="od-status-pill">逾期</span></span></div>
+        <div class="od-kv"><span class="k">应还款日</span><span class="v">2026年12月20日</span></div>
+        <div class="od-kv"><span class="k">逾期开始日</span><span class="v">2026年12月21日</span></div>
+
+        <button class="od-repay-btn" onclick="showToast('正在跳转至还款渠道')">立即还款</button>
+        <div class="od-plan-link" onclick="openSubpage('page-repay-help')">查看还款计划 &gt;</div>
+      </div>
+
+      <div class="od-repay-box">
+        <div class="od-sec-hd"><span class="od-sec-bar"></span><span>还款信息</span></div>
+        <div class="od-repay-row"><span class="k">应还本金</span><span class="v">¥ 5,000.00</span></div>
+        <div class="od-repay-row"><span class="k">应还利息</span><span class="v">¥ 0.00</span></div>
+        <div class="od-repay-row total"><span class="k" style="color:#222;font-weight:700">合计应还</span><span class="v">¥ 5,000.00</span></div>
+      </div>
+
+      <div id="od-bottom-bar" class="od-bottom-bar hidden">
+        <div class="od-b-item" onclick="showToast('查看还款明细')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b7bb8" stroke-width="1.8">
+            <rect x="5" y="3" width="14" height="18" rx="2"/>
+            <line x1="8.5" y1="8.5" x2="15.5" y2="8.5"/>
+            <line x1="8.5" y1="12.5" x2="15.5" y2="12.5"/>
+            <line x1="8.5" y1="16.5" x2="12.5" y2="16.5"/>
+          </svg>
+          <span>还款明细</span>
+        </div>
+        <div class="od-b-item" onclick="openSubpage('page-repay-help')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b7bb8" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <line x1="8" y1="3" x2="8" y2="7"/>
+            <line x1="16" y1="3" x2="16" y2="7"/>
+            <circle cx="8" cy="14.5" r="1" fill="#5b7bb8"/>
+            <circle cx="12" cy="14.5" r="1" fill="#5b7bb8"/>
+            <circle cx="16" cy="14.5" r="1" fill="#5b7bb8"/>
+          </svg>
+          <span>还款计划</span>
+        </div>
+        <div class="od-b-item" onclick="showToast('常见问题：逾期后可通过云闪付或代理结算机构还款')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b7bb8" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.8 9.2a2.4 2.4 0 014.4 1.3c0 1.8-2.2 2.2-2.2 3.8"/>
+            <circle cx="12" cy="17.2" r="1" fill="#5b7bb8"/>
+          </svg>
+          <span>常见问题</span>
+        </div>
+      </div>
     </section>
+
     <section id="page-repay-help" class="page subpage">
-      <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-loan')">‹</button><span>到期还款帮助</span></div>
+      <div class="sub-navbar"><button class="sub-back" onclick="goBack('page-overdue')">‹</button><span>到期还款帮助</span></div>
       <div class="progress-card" style="line-height:1.8;font-size:14px">1. 年底到期本息还款时间：2025年11月10日至12月20日。<br/>2. 可通过云闪付小程序或代理结算机构 APP 还款。</div>
     </section>
     <section id="page-renew-help" class="page subpage">
@@ -414,17 +572,23 @@
   </div>
 
   <script>
+    function syncBottomBars(id) {
+      const isOverdue = id === 'page-overdue';
+      const isSub = document.getElementById(id).classList.contains('subpage');
+      document.getElementById('tab-bar').classList.toggle('hidden', isOverdue || isSub);
+      document.getElementById('od-bottom-bar').classList.toggle('hidden', !isOverdue);
+    }
     function switchTab(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      document.getElementById('tab-bar').classList.remove('hidden');
+      syncBottomBars(id);
       document.querySelectorAll('.tab-item').forEach(t => t.classList.toggle('active', t.dataset.t === id));
       window.scrollTo(0, 0);
     }
     function openSubpage(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      document.getElementById('tab-bar').classList.add('hidden');
+      syncBottomBars(id);
       window.scrollTo(0, 0);
     }
     function goBack(id) { switchTab(id || 'page-loan'); }

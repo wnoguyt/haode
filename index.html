@@ -3,67 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="color-scheme" content="light only" />
+  <meta name="color-scheme" content="light" />
+  <meta name="supported-color-schemes" content="light" />
   <title>国家开发银行助学贷款</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      background: #f2f3f5;
-      color: #222;
-      color-scheme: light only;
+      background: #f2f3f5 !important;
+      color: #222 !important;
+      color-scheme: light !important;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
       display: flex; justify-content: center; min-height: 100vh;
     }
     .app-shell {
       width: 100%; max-width: 430px; min-height: 100vh;
-      background: #f5f5f7; position: relative;
+      background: #fff !important; position: relative;
       box-shadow: 0 0 24px rgba(0, 0, 0, 0.08); overflow-x: hidden;
-      --brand-primary: #c91823;
-      --brand-dark: #b8141c;
-      --brand-light: #d41c24;
-      --brand-soft: #fdeceb;
     }
-    .app-shell.theme-blue {
-      --brand-primary: #2b6de8;
-      --brand-dark: #1f56c4;
-      --brand-light: #3b82f6;
-      --brand-soft: #e8f1ff;
-    }
-    .page { display: none; min-height: 100vh; padding-bottom: 72px; background: #f5f5f7; }
+    .page { display: none; min-height: 100vh; padding-bottom: 72px; background: #fff !important; }
     .page.active { display: block; }
-    .subpage { padding-bottom: 28px; background: #fff; min-height: 100vh; }
-
-    /* 底部导航：严格 3 等分对齐 */
-    .tab-bar {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 430px; height: 58px; background: #fff;
-      border-top: 1px solid #ececec; display: grid; grid-template-columns: repeat(3, 1fr); z-index: 100;
-    }
-    .tab-bar.hidden { display: none; }
-    .tab-item {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 11px; color: #666; cursor: pointer; gap: 3px;
-    }
-    .tab-item.active { color: var(--brand-primary); font-weight: 600; }
-    .tab-item svg { width: 20px; height: 20px; }
+    .subpage { padding-bottom: 28px; background: #fff !important; }
 
     /* 首页 */
     .home-header {
-      background: var(--brand-primary); color: #fff;
+      background: #c91823 !important; color: #fff !important;
       padding: 12px 16px 68px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
     }
     .home-topbar { display: flex; justify-content: space-between; align-items: center; font-size: 15px; margin-bottom: 8px; }
     .topbar-icons { display: flex; gap: 14px; align-items: center; }
-    .icon-btn { background: none; border: none; color: #fff; cursor: pointer; display: inline-flex; padding: 2px; }
+    .icon-btn { background: none; border: none; color: #fff !important; cursor: pointer; display: inline-flex; padding: 2px; }
     .cdb-brand { display: flex; align-items: center; justify-content: center; gap: 8px; }
     .cdb-cn { font-size: 21px; font-weight: 700; letter-spacing: 1px; line-height: 1.1; }
     .cdb-en { font-size: 8px; letter-spacing: 0.6px; opacity: 0.92; margin-top: 2px; }
 
     .home-banner {
       margin: -50px 14px 14px; border-radius: 14px; height: 164px;
-      background: linear-gradient(135deg, #f3a683 0%, #f7d697 52%, #f4b7b2 100%);
+      background: linear-gradient(135deg, #f3a683 0%, #f7d697 52%, #f4b7b2 100%) !important;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #fff; box-shadow: 0 6px 16px rgba(201, 24, 35, 0.14);
+      color: #fff !important; box-shadow: 0 6px 16px rgba(201, 24, 35, 0.14);
     }
     .home-banner h2 { font-size: 30px; letter-spacing: 4px; text-shadow: 0 2px 6px rgba(165, 70, 25, 0.28); }
     .home-banner p { font-size: 16px; letter-spacing: 3px; margin-top: 6px; text-shadow: 0 1px 4px rgba(165, 70, 25, 0.22); }
@@ -73,188 +50,73 @@
       border-radius: 10px; padding: 14px 10px 12px; cursor: pointer;
       display: flex; flex-direction: column; justify-content: space-between; min-height: 142px;
     }
-    .c3-flow { background: #fbf1e6; }
-    .c3-info { background: #fceef0; }
-    .c3-apply { background: #edf4fc; }
-    .card-3 .t { font-size: 16px; font-weight: 700; color: #222; margin-bottom: 6px; }
-    .card-3 .s { font-size: 12px; color: #8c8c8c; line-height: 1.55; }
+    .c3-flow { background: #fbf1e6 !important; }
+    .c3-info { background: #fceef0 !important; }
+    .c3-apply { background: #edf4fc !important; }
+    .card-3 .t { font-size: 16px; font-weight: 700; color: #222 !important; margin-bottom: 6px; }
+    .card-3 .s { font-size: 12px; color: #8c8c8c !important; line-height: 1.55; }
     .card-3-bot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 10px; }
     .card-3-img { width: 46px; height: 42px; object-fit: contain; border-radius: 6px; }
-    .chev { color: #555; font-size: 18px; line-height: 1; }
+    .chev { color: #555 !important; font-size: 18px; line-height: 1; }
 
     .notice-bar {
-      margin: 12px; padding: 11px 12px; background: #fdf6ec; border-radius: 8px;
+      margin: 12px; padding: 11px 12px; background: #fdf6ec !important; border-radius: 8px;
       display: flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer;
     }
-    .notice-tag { color: #b86a1f; font-weight: 700; flex-shrink: 0; }
-    .notice-text { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #222; }
+    .notice-tag { color: #b86a1f !important; font-weight: 700; flex-shrink: 0; }
+    .notice-text { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #222 !important; }
 
-    .sec-title { padding: 4px 14px 10px; font-size: 16px; font-weight: 700; color: #222; }
+    .sec-title { padding: 4px 14px 10px; font-size: 16px; font-weight: 700; color: #222 !important; }
     .quick-list { padding: 0 12px; display: flex; flex-direction: column; gap: 10px; }
     .quick-item { border-radius: 10px; padding: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .q-pink { background: #fcf1f1; }
-    .q-orange { background: #fdf4e5; }
-    .q-green { background: #e8f6f0; }
+    .q-pink { background: #fcf1f1 !important; }
+    .q-orange { background: #fdf4e5 !important; }
+    .q-green { background: #e8f6f0 !important; }
     .quick-img { width: 44px; height: 40px; object-fit: contain; border-radius: 6px; flex-shrink: 0; }
     .q-info { flex: 1; }
-    .q-info .t { font-size: 15px; font-weight: 600; color: #222; margin-bottom: 3px; }
-    .q-info .d { font-size: 12px; color: #888; }
-    .q-btn { border: none; border-radius: 16px; padding: 6px 14px; color: #fff; font-size: 12px; cursor: pointer; }
+    .q-info .t { font-size: 15px; font-weight: 600; color: #222 !important; margin-bottom: 3px; }
+    .q-info .d { font-size: 12px; color: #888 !important; }
+    .q-btn { border: none; border-radius: 16px; padding: 6px 14px; color: #fff !important; font-size: 12px; cursor: pointer; }
 
-    /* 贷款页 */
-    .loan-header {
-      background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand-light) 100%);
-      color: #fff; text-align: center; padding: 20px 16px 56px;
-      border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;
+    /* 底部导航 */
+    .tab-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px; height: 60px; background: #fff !important;
+      border-top: 1px solid #efefef; display: flex; z-index: 100;
     }
+    .tab-bar.hidden { display: none; }
+    .tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #666 !important; cursor: pointer; gap: 3px; }
+    .tab-item.active { color: #c91823 !important; font-weight: 600; }
+
+    /* 其余页面复用 */
+    .loan-header { background: linear-gradient(180deg, #b8141c 0%, #d41c24 100%) !important; color: #fff !important; text-align: center; padding: 20px 16px 56px; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
     .loan-header .h-amount { font-size: 38px; font-weight: 600; margin: 10px 0 4px; }
-    .loan-shortcuts { margin: -34px 12px 14px; background: #fff; border-radius: 12px; padding: 16px 8px; display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .loan-shortcuts { margin: -34px 12px 14px; background: #fff !important; border-radius: 12px; padding: 16px 8px; display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
     .loan-shortcut-item { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
-    .loan-service-box { margin: 0 12px; background: #fff; border-radius: 12px; padding: 14px; }
+    .loan-service-box { margin: 0 12px; background: #fff !important; border-radius: 12px; padding: 14px; }
     .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .service-card { border-radius: 10px; padding: 14px 12px; cursor: pointer; background: #f7f8fa; }
-
-    /* 我的页 */
-    .mine-header {
-      background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand-light) 100%);
-      color: #fff; padding: 22px 18px 44px; display: flex; align-items: center; gap: 14px; font-size: 20px;
-    }
-    .mine-avatar {
-      width: 52px; height: 52px; border-radius: 50%; background: #fde6d8;
-      display: flex; align-items: center; justify-content: center; font-size: 26px;
-      border: 2px solid rgba(255,255,255,0.65); flex-shrink: 0;
-    }
-    .mine-top-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: -24px 12px 10px; }
-    .mine-card-btn {
-      background: #fff; border-radius: 10px; padding: 14px; display: flex; align-items: center;
-      gap: 8px; font-size: 14px; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,0.04); cursor: pointer;
-    }
-    .mine-list { margin: 0 12px; background: #fff; border-radius: 10px; overflow: hidden; }
-    .mine-row {
-      padding: 13px 16px; display: flex; justify-content: space-between; align-items: center;
-      font-size: 14.5px; color: #222; border-bottom: 1px solid #f4f4f4; cursor: pointer;
-    }
-    .mine-row:last-child { border-bottom: none; }
-    .mine-logout { margin: 10px 12px 0; background: #fff; border-radius: 10px; padding: 13px; text-align: center; font-size: 15px; cursor: pointer; }
-
-    /* 二级页通用顶栏 */
-    .sub-navbar {
-      height: 48px; background: #fff; display: flex; align-items: center; justify-content: center;
-      border-bottom: 1px solid #f0f0f0; font-size: 16px; font-weight: 600;
-      position: sticky; top: 0; z-index: 20;
-    }
-    .sub-back { position: absolute; left: 14px; font-size: 24px; cursor: pointer; padding: 4px 8px; color: #333; font-weight: 300; }
-    .progress-card { margin: 14px 12px; background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
-    .tl-item { position: relative; padding: 0 0 22px 28px; border-left: 2px solid var(--brand-primary); margin-left: 8px; }
+    .service-card { border-radius: 10px; padding: 14px 12px; cursor: pointer; background: #f7f8fa !important; }
+    .mine-header { background: linear-gradient(180deg, #b8141c 0%, #d41c24 100%) !important; color: #fff !important; padding: 20px 18px 46px; display: flex; align-items: center; gap: 14px; font-size: 20px; }
+    .mine-row { margin: 8px 12px; background: #fff !important; border: 1px solid #f0f0f0; border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; cursor: pointer; }
+    .sub-navbar { height: 48px; background: #fff !important; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #f0f0f0; font-size: 16px; font-weight: 600; }
+    .sub-back { position: absolute; left: 14px; font-size: 22px; cursor: pointer; padding: 4px 8px; }
+    .progress-card { margin: 14px 12px; background: #fff !important; border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    .tl-item { position: relative; padding: 0 0 22px 28px; border-left: 2px solid #c81623; margin-left: 8px; }
     .tl-item:last-child { border-left-color: transparent; }
-
-    /* 资助中心查询 */
-    .center-empty-page { background: #f2f3f5; }
-    .center-empty-box { padding-top: 24px; text-align: center; color: #333; font-size: 15px; }
-
-    /* 常见问题 */
-    .faq-body { padding: 16px 18px 44px; font-size: 14.5px; line-height: 1.78; color: #222; }
-    .faq-body h3 { font-size: 17px; font-weight: 700; color: #111; margin: 22px 0 10px; }
-    .faq-body h3:first-child { margin-top: 2px; }
-    .faq-body h4 { font-size: 15px; font-weight: 700; color: #111; margin: 14px 0 4px; }
-    .faq-body p { margin-bottom: 8px; text-align: justify; word-break: break-word; }
-    .faq-num-red { color: #d92626; font-weight: 600; }
-    .faq-highlight { background: #fff3a8; padding: 0 2px; }
-
-    /* 一键换肤 */
-    .skin-list { padding: 8px 0; }
-    .skin-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #f2f2f2; cursor: pointer; }
-    .skin-left { display: flex; align-items: center; gap: 18px; }
-    .skin-preview { width: 138px; height: 118px; border-radius: 6px; overflow: hidden; border: 1px solid #e6e6e6; background: #fff; display: flex; flex-direction: column; flex-shrink: 0; }
-    .skin-preview-top { height: 64px; padding: 6px 8px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; font-size: 8px; }
-    .skin-preview-top.blue { background: linear-gradient(135deg, #4b8df8 0%, #2b6de8 100%); }
-    .skin-preview-top.red { background: linear-gradient(135deg, #d8232a 0%, #b8141c 100%); }
-    .skin-preview-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; background: #f7f8fa; flex: 1; }
-    .skin-preview-card { background: #fff; border-radius: 3px; font-size: 7px; color: #333; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-    .skin-preview-foot { padding: 4px 7px; font-size: 8px; color: #666; border-top: 1px solid #f2f2f2; background: #fff; }
-    .skin-name { font-size: 16px; font-weight: 700; color: #111; }
-    .skin-radio { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #c8c8c8; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; font-weight: 700; flex-shrink: 0; }
-    .skin-radio.checked { background: #d42b2b; border-color: #d42b2b; }
-    .skin-btn-wrap { padding: 18px 16px; }
-    .skin-confirm-btn { width: 100%; height: 48px; border: none; border-radius: 6px; background: #d42b2b; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
-
-    /* 登录设置 */
-    .login-set-page { background: #f5f5f7; }
-    .login-set-group { margin-top: 12px; background: #fff; }
-    .login-set-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #f3f3f3; font-size: 15.5px; color: #222; cursor: pointer; }
-    .login-set-row:last-child { border-bottom: none; }
-    .login-set-arrow { color: #d0d0d0; font-size: 20px; line-height: 1; }
-    .switch-btn { width: 50px; height: 28px; border-radius: 14px; background: #fff; border: 1.5px solid #e2e2e2; position: relative; cursor: pointer; transition: all 0.2s ease; flex-shrink: 0; }
-    .switch-btn::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.18); transition: transform 0.2s ease; }
-    .switch-btn.on { background: var(--brand-primary); border-color: var(--brand-primary); }
-    .switch-btn.on::after { transform: translateX(22px); }
-
-    /* 用户隐私政策条款 & 系统权限管理 */
-    .list-page { background: #f5f5f7; }
-    .list-card-group { margin: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .list-card-item { background: #fff; border-radius: 8px; padding: 18px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 16px; color: #222; cursor: pointer; }
-    .perm-desc { padding: 18px 18px 8px; font-size: 15px; line-height: 1.75; color: #222; text-indent: 2em; }
-    .perm-card { margin: 12px 14px; background: #fff; border-radius: 10px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
-    .perm-title { font-size: 16px; font-weight: 500; color: #222; margin-bottom: 6px; }
-    .perm-sub { font-size: 14px; color: #555; line-height: 1.5; }
-    .perm-status { font-size: 16px; flex-shrink: 0; }
-    .perm-status.allowed { color: #222; }
-    .perm-status.denied { color: #666; }
-
-    /* 关于 APP */
-    .about-page { background: #fff; display: flex; flex-direction: column; }
-    .about-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 20px 80px; }
-    .about-logo { width: 106px; height: 106px; border: 1px solid #d9534f; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
-    .about-logo-top { flex: 1; background: #fff; display: flex; align-items: center; justify-content: center; }
-    .about-logo-bot { background: linear-gradient(90deg, #c91823, #f38a2e); color: #fff; font-size: 12px; text-align: center; padding: 3px 0; letter-spacing: 1px; }
-    .about-name { margin-top: 22px; font-size: 21px; font-weight: 700; color: #222; }
-    .about-sub { margin-top: 8px; font-size: 18px; font-weight: 600; color: #222; }
-    .about-ver { margin-top: 120px; background: #efefef; color: #333; font-size: 15px; padding: 10px 24px; border-radius: 20px; }
-
-    /* 资料修改 & 个人信息 */
-    .profile-sec-title { padding: 18px 14px 10px; font-size: 15px; font-weight: 700; color: #222; }
-    .profile-box { margin: 0 12px 12px; background: #fff; border-radius: 8px; overflow: hidden; }
-    .profile-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 14px; border-bottom: 1px solid #f3f3f3; gap: 10px; font-size: 15px; }
-    .profile-row:last-child { border-bottom: none; }
-    .profile-label { color: #555; flex-shrink: 0; }
-    .req-star { color: #d92626; margin-left: 2px; }
-    .profile-input { border: none; background: transparent; text-align: right; font-size: 15px; color: #222; width: 100%; outline: none; }
-    .profile-input.red-mask { color: #c91823; letter-spacing: 1px; }
-    .profile-select { border: none; background: transparent; text-align: right; font-size: 14.5px; color: #666; outline: none; cursor: pointer; }
-    .profile-gray-block { margin: 0 14px 10px; background: #f2f2f4; border-radius: 6px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
-    .profile-gray-input { width: 100%; border: none; background: #f2f2f4; border-radius: 6px; padding: 11px 14px; font-size: 14px; color: #333; outline: none; }
-    .phone-edit-btn { border: 1px solid #c91823; color: #c91823; background: #fff; border-radius: 4px; padding: 4px 10px; font-size: 13px; cursor: pointer; flex-shrink: 0; }
-    .profile-submit-wrap { padding: 12px 14px 32px; }
-    .profile-submit-btn { width: 100%; height: 48px; border: none; border-radius: 6px; background: var(--brand-primary); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
-
-    /* 条款弹窗 & Toast */
-    .modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 900; display: none; align-items: center; justify-content: center; padding: 18px; }
-    .modal-mask.show { display: flex; }
-    .modal-box { width: 100%; max-width: 390px; max-height: 76vh; background: #fff; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
-    .modal-head { padding: 14px 16px; font-size: 16px; font-weight: 700; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
-    .modal-body { padding: 16px; overflow-y: auto; font-size: 14px; line-height: 1.75; color: #333; }
-    .modal-foot { padding: 10px 16px; border-top: 1px solid #eee; text-align: right; }
-    .modal-btn { background: var(--brand-primary); color: #fff; border: none; border-radius: 6px; padding: 8px 20px; font-size: 14px; cursor: pointer; }
-
-    .toast {
-      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
-      background: rgba(0,0,0,0.82); color: #fff; padding: 8px 16px; border-radius: 8px;
-      font-size: 13px; z-index: 999; display: none; pointer-events: none;
-    }
+    .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,0.82); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; z-index: 999; display: none; }
   </style>
 </head>
 <body>
-  <div id="app-shell" class="app-shell">
-    <!-- 首页 -->
+  <div class="app-shell">
     <section id="page-home" class="page active">
       <div class="home-header">
         <div class="home-topbar">
-          <button class="icon-btn" data-toast="已退出登录">退出</button>
+          <button class="icon-btn" onclick="showToast('已退出登录')">退出</button>
           <div class="topbar-icons">
-            <button class="icon-btn" data-toast="正在连接在线客服" aria-label="客服">
+            <button class="icon-btn" onclick="showToast('正在连接在线客服')" aria-label="客服">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 13v4a2 2 0 002 2h1v-6H6a2 2 0 00-2 2zM20 13v4a2 2 0 01-2 2h-1v-6h1a2 2 0 012 2z"/><path d="M4 13a8 8 0 0116 0"/></svg>
             </button>
-            <button class="icon-btn" data-toast="暂无新消息" aria-label="消息">
+            <button class="icon-btn" onclick="showToast('暂无新消息')" aria-label="消息">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 6.5L20.5 6"/></svg>
             </button>
           </div>
@@ -268,501 +130,141 @@
       <div class="home-banner"><h2>助学贷款</h2><p>助力圆梦</p></div>
 
       <div class="home-grid">
-        <div class="card-3 c3-flow" data-toast="贷款流程：必备材料 / 贷款回执">
+        <div class="card-3 c3-flow" onclick="showToast('贷款流程：必备材料 / 贷款回执')">
           <div><div class="t">贷款流程</div><div class="s">必备材料<br/>贷款回执</div></div>
           <div class="card-3-bot">
-            <img class="card-3-img" src="./ic-flow.png" alt="贷款流程" onerror="this.style.display='none'" />
+            <img class="card-3-img" src="./assets/ic-flow.png" alt="贷款流程" onerror="this.style.display='none'" />
             <span class="chev">›</span>
           </div>
         </div>
-        <div class="card-3 c3-info" data-nav="page-profile-edit">
+        <div class="card-3 c3-info" onclick="showToast('完善资料：个人信息 / 就学信息')">
           <div><div class="t">完善资料</div><div class="s">个人信息<br/>就学信息</div></div>
           <div class="card-3-bot">
-            <img class="card-3-img" src="./ic-info.png" alt="完善资料" onerror="this.style.display='none'" />
+            <img class="card-3-img" src="./assets/ic-info.png" alt="完善资料" onerror="this.style.display='none'" />
             <span class="chev">›</span>
           </div>
         </div>
-        <div class="card-3 c3-apply" data-nav="page-apply-progress">
+        <div class="card-3 c3-apply" onclick="openSubpage('page-apply-progress')">
           <div><div class="t">申请贷款</div><div class="s">首次申请<br/>续贷申请</div></div>
           <div class="card-3-bot">
-            <img class="card-3-img" src="./ic-apply.png" alt="申请贷款" onerror="this.style.display='none'" />
+            <img class="card-3-img" src="./assets/ic-apply.png" alt="申请贷款" onerror="this.style.display='none'" />
             <span class="chev">›</span>
           </div>
         </div>
       </div>
 
-      <div class="notice-bar" data-toast="公告：国家开发银行关于落实中国人民银行有关政策的通知">
+      <div class="notice-bar" onclick="showToast('公告：国家开发银行关于落实中国人民银行有关政策的通知')">
         <span class="notice-tag">公告</span><span class="notice-text">国家开发银行关于落实中国人民银...</span><span style="color:#555">›</span>
       </div>
 
       <div class="sec-title">快捷服务</div>
       <div class="quick-list">
-        <div class="quick-item q-pink" data-nav="page-apply-progress">
-          <img class="quick-img" src="./ic-search.png" alt="申请进度查询" onerror="this.style.display='none'" />
+        <div class="quick-item q-pink" onclick="openSubpage('page-apply-progress')">
+          <img class="quick-img" src="./assets/ic-search.png" alt="申请进度查询" onerror="this.style.display='none'" />
           <div class="q-info"><div class="t">申请进度查询</div><div class="d">快速查看贷款申请最新进度</div></div>
           <button class="q-btn" style="background:#b92828">去查看</button>
         </div>
-        <div class="quick-item q-orange" data-toast="共同借款人远程授权">
-          <img class="quick-img" src="./ic-user.png" alt="共同借款人远程授权" onerror="this.style.display='none'" />
+        <div class="quick-item q-orange" onclick="showToast('共同借款人远程授权')">
+          <img class="quick-img" src="./assets/ic-user.png" alt="共同借款人远程授权" onerror="this.style.display='none'" />
           <div class="q-info"><div class="t">共同借款人远程授权</div><div class="d">修改信息 发送链接 查询进度</div></div>
           <button class="q-btn" style="background:#f5a43e">去查看</button>
         </div>
-        <div class="quick-item q-green" data-nav="page-repay-help">
-          <img class="quick-img" src="./ic-cal.png" alt="还款指南" onerror="this.style.display='none'" />
+        <div class="quick-item q-green" onclick="openSubpage('page-repay-help')">
+          <img class="quick-img" src="./assets/ic-cal.png" alt="还款指南" onerror="this.style.display='none'" />
           <div class="q-info"><div class="t">还款指南</div><div class="d">还款计划 应还金额</div></div>
           <button class="q-btn" style="background:#56a884">去查看</button>
         </div>
       </div>
     </section>
 
-    <!-- 贷款 -->
     <section id="page-loan" class="page">
       <div class="loan-header"><div>我的贷款</div><div class="h-amount">¥5000.00</div><div style="font-size:13px;opacity:0.9">未还本金总计 (元)</div></div>
       <div class="loan-shortcuts">
-        <div class="loan-shortcut-item" data-nav="page-loan-records"><b>¥</b><span>贷款记录</span></div>
-        <div class="loan-shortcut-item" data-nav="page-apply-progress"><b>»</b><span>申请进度</span></div>
-        <div class="loan-shortcut-item" data-toast="暂无已还款记录"><b>▣</b><span>还款记录</span></div>
+        <div class="loan-shortcut-item" onclick="openSubpage('page-loan-records')"><b>¥</b><span>贷款记录</span></div>
+        <div class="loan-shortcut-item" onclick="openSubpage('page-apply-progress')"><b>»</b><span>申请进度</span></div>
+        <div class="loan-shortcut-item" onclick="showToast('暂无已还款记录')"><b>▣</b><span>还款记录</span></div>
       </div>
       <div class="loan-service-box">
         <h3>贷款服务</h3>
         <div class="service-grid">
-          <div class="service-card" data-nav="page-apply-progress"><b>贷款申请</b><div style="font-size:11px;color:#777">完善资料 在线申请</div></div>
-          <div class="service-card" data-toast="本金延期在线办理"><b>本金延期</b><div style="font-size:11px;color:#777">在线申请 快速办理</div></div>
-          <div class="service-card" data-nav="page-overdue"><b>逾期记录</b><div style="font-size:11px;color:#777">及时还款 避免逾期</div></div>
-          <div class="service-card" data-toast="账户信息查询"><b>账户信息</b><div style="font-size:11px;color:#777">随时掌握账户信息</div></div>
-          <div class="service-card" data-nav="page-repay-help"><b>还款帮助</b><div style="font-size:11px;color:#777">还款账单 续贷问答</div></div>
-          <div class="service-card" data-nav="page-repay-help"><b>随时还款帮助</b><div style="font-size:11px;color:#777">还款解读 操作解答</div></div>
-          <div class="service-card" data-nav="page-renew-help"><b>续贷帮助</b><div style="font-size:11px;color:#777">还款解读 续贷问答</div></div>
+          <div class="service-card" onclick="openSubpage('page-apply-progress')"><b>贷款申请</b><div style="font-size:11px;color:#777">完善资料 在线申请</div></div>
+          <div class="service-card" onclick="showToast('本金延期在线办理')"><b>本金延期</b><div style="font-size:11px;color:#777">在线申请 快速办理</div></div>
+          <div class="service-card" onclick="openSubpage('page-overdue')"><b>逾期记录</b><div style="font-size:11px;color:#777">及时还款 避免逾期</div></div>
+          <div class="service-card" onclick="showToast('账户信息查询')"><b>账户信息</b><div style="font-size:11px;color:#777">随时掌握账户信息</div></div>
+          <div class="service-card" onclick="openSubpage('page-repay-help')"><b>还款帮助</b><div style="font-size:11px;color:#777">还款账单 续贷问答</div></div>
+          <div class="service-card" onclick="openSubpage('page-repay-help')"><b>随时还款帮助</b><div style="font-size:11px;color:#777">还款解读 操作解答</div></div>
+          <div class="service-card" onclick="openSubpage('page-renew-help')"><b>续贷帮助</b><div style="font-size:11px;color:#777">还款解读 续贷问答</div></div>
         </div>
       </div>
     </section>
 
-    <!-- 我的 -->
     <section id="page-mine" class="page">
-      <div class="mine-header">
-        <div class="mine-avatar">👦</div>
-        <div id="mine-greeting">你好,吴*悦!</div>
-      </div>
-      <div class="mine-top-cards">
-        <div class="mine-card-btn" data-nav="page-profile-edit"><span>📝</span><span>资料修改</span></div>
-        <div class="mine-card-btn" data-toast="毕业确认"><span>🎓</span><span>毕业确认</span></div>
-      </div>
-      <div class="mine-list">
-        <div class="mine-row" data-nav="page-center-query"><span>◇ 资助中心查询</span><span>›</span></div>
-        <div class="mine-row" data-nav="page-faq"><span>? 常见问题</span><span>›</span></div>
-        <div class="mine-row" data-nav="page-skin"><span>👕 一键换肤</span><span>›</span></div>
-        <div class="mine-row" data-nav="page-login-settings"><span>⚙ 登录设置</span><span>›</span></div>
-        <div class="mine-row" data-nav="page-privacy"><span>📄 用户隐私政策条款</span><span>›</span></div>
-        <div class="mine-row" data-nav="page-permissions"><span>🔒 系统权限管理</span><span>›</span></div>
-        <div class="mine-row" data-nav="page-about"><span>ⓘ 关于 APP</span><span>›</span></div>
-        <div class="mine-row" data-toast="缓存已清除"><span>🗑 清除缓存</span><span>›</span></div>
-        <div class="mine-row" data-toast="账号注销需前往资助中心确认"><span>⏻ 注销</span><span>›</span></div>
-      </div>
-      <div class="mine-logout" data-toast="已安全退出">安全退出</div>
+      <div class="mine-header"><div style="width:48px;height:48px;border-radius:50%;background:#fff;color:#c91823;display:flex;align-items:center;justify-content:center;font-weight:700">吴</div><div>你好,吴*悦!</div></div>
+      <div class="mine-row" onclick="showToast('资料修改')"><span>资料修改</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('毕业确认')"><span>毕业确认</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('资助中心查询')"><span>资助中心查询</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('常见问题')"><span>常见问题</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('清除缓存')"><span>清除缓存</span><span>›</span></div>
+      <div class="mine-row" onclick="showToast('已安全退出')"><span>安全退出</span><span>›</span></div>
     </section>
 
-    <!-- 用户隐私政策条款 -->
-    <section id="page-privacy" class="page subpage list-page">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-mine">‹</span><span>用户隐私政策条款</span></div>
-      <div class="list-card-group">
-        <div class="list-card-item" data-policy="用户注册协议"><span>用户注册协议</span><span class="login-set-arrow">›</span></div>
-        <div class="list-card-item" data-policy="隐私政策"><span>隐私政策</span><span class="login-set-arrow">›</span></div>
-        <div class="list-card-item" data-policy="撤销授权"><span>撤销授权</span><span class="login-set-arrow">›</span></div>
-        <div class="list-card-item" data-policy="第三方信息共享清单"><span>第三方信息共享清单</span><span class="login-set-arrow">›</span></div>
-        <div class="list-card-item" data-policy="个人信息收集清单"><span>个人信息收集清单</span><span class="login-set-arrow">›</span></div>
-      </div>
-    </section>
-
-    <!-- 系统权限管理 -->
-    <section id="page-permissions" class="page subpage list-page">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-mine">‹</span><span>系统权限管理</span></div>
-      <div class="perm-desc">为了保障产品和功能的使用，和提供优质的服务和体验，手机银行会向你申请以下手机系统权限。</div>
-      <div class="perm-card" data-perm="camera">
-        <div><div class="perm-title">相机</div><div class="perm-sub">用于识别二维码、人脸识别等、OCR识别等</div></div>
-        <div id="perm-camera-text" class="perm-status allowed">已允许</div>
-      </div>
-      <div class="perm-card" data-perm="photo">
-        <div><div class="perm-title">照片</div><div class="perm-sub">用于获取本地照片、上传等</div></div>
-        <div id="perm-photo-text" class="perm-status denied">未允许</div>
-      </div>
-    </section>
-
-    <!-- 关于 APP -->
-    <section id="page-about" class="page subpage about-page">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-mine">‹</span><span>关于 App</span></div>
-      <div class="about-center">
-        <div class="about-logo">
-          <div class="about-logo-top">
-            <svg width="68" height="68" viewBox="0 0 68 68">
-              <rect x="14" y="12" width="20" height="20" fill="#c91823"/>
-              <rect x="34" y="12" width="20" height="20" fill="#b88a44"/>
-              <rect x="14" y="32" width="20" height="20" fill="#b88a44"/>
-              <rect x="34" y="32" width="20" height="20" fill="#c91823"/>
-              <rect x="27" y="25" width="14" height="14" fill="#fff"/>
-            </svg>
-          </div>
-          <div class="about-logo-bot">国家开发银行</div>
-        </div>
-        <div class="about-name">国家开发银行</div>
-        <div class="about-sub">国家助学贷款</div>
-        <div class="about-ver">版本号:1.0.7</div>
-      </div>
-    </section>
-
-    <!-- 资料修改 -->
-    <section id="page-profile-edit" class="page subpage list-page">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-mine">‹</span><span>资料修改</span></div>
-      <div class="list-card-group">
-        <div class="list-card-item" data-nav="page-personal-info"><span>个人信息</span><span class="login-set-arrow">›</span></div>
-        <div class="list-card-item" data-nav="page-flex-repay"><span>灵活还款签约</span><span class="login-set-arrow">›</span></div>
-      </div>
-    </section>
-
-    <!-- 个人信息 -->
-    <section id="page-personal-info" class="page subpage list-page">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-profile-edit">‹</span><span>个人信息</span></div>
-      <div class="profile-sec-title">基本信息（需滑动“查看完整数据”右侧按钮）</div>
-      <div class="profile-box">
-        <div class="profile-row"><span>查看完整数据</span><button id="sw-full-data" class="switch-btn" type="button"></button></div>
-        <div class="profile-row"><span class="profile-label">姓名<span class="req-star">*</span></span><input id="p-name" class="profile-input" type="text" value="吴*悦" /></div>
-        <div class="profile-row"><span class="profile-label">身份证号<span class="req-star">*</span></span><input id="p-idcard" class="profile-input" type="text" value="4201**********1234" /></div>
-        <div class="profile-row"><span class="profile-label">国籍<span class="req-star">*</span></span><select id="p-nation" class="profile-select"><option value="中国" selected>中国</option><option value="其他">其他</option></select></div>
-        <div class="profile-row"><span class="profile-label">证件类型<span class="req-star">*</span></span><select id="p-idtype" class="profile-select"><option value="居民身份证" selected>居民身份证</option><option value="港澳居民居住证">港澳居民居住证</option></select></div>
-        <div class="profile-row"><span class="profile-label">身份证有效起始日期<span class="req-star">*</span></span><input id="p-idstart" class="profile-input" type="text" value="2020-01-01" /></div>
-        <div class="profile-row"><span class="profile-label">身份证有效截止日期<span class="req-star">*</span></span><input id="p-idend" class="profile-input" type="text" value="2030-01-01" /></div>
-        <div class="profile-row"><span class="profile-label">户口性质<span class="req-star">*</span></span><select id="p-hukou" class="profile-select"><option value="农村户口" selected>农村户口</option><option value="城镇户口">城镇户口</option></select></div>
-        <div class="profile-row"><span class="profile-label">民族<span class="req-star">*</span></span><input id="p-ethnic" class="profile-input" type="text" value="汉族" /></div>
-        <div class="profile-row"><span class="profile-label">性别<span class="req-star">*</span></span><select id="p-gender" class="profile-select"><option value="女" selected>女</option><option value="男">男</option></select></div>
-        <div class="profile-row"><span class="profile-label">婚姻状况<span class="req-star">*</span></span><select id="p-marriage" class="profile-select"><option value="未婚" selected>未婚</option><option value="已婚">已婚</option></select></div>
-        <div class="profile-row"><span class="profile-label">职业<span class="req-star">*</span></span><input id="p-job" class="profile-input" type="text" placeholder="请输入职业" /></div>
-      </div>
-
-      <div class="profile-sec-title">户籍地址<span class="req-star">*</span></div>
-      <div class="profile-box" style="padding:10px 0">
-        <div class="profile-gray-block"><input id="p-hukou-region" class="profile-input" style="text-align:left" type="text" value="省、市、区" /><span class="login-set-arrow">›</span></div>
-        <div style="padding:0 14px"><input id="p-hukou-detail" class="profile-gray-input" type="text" value="***********" /></div>
-      </div>
-
-      <div class="profile-sec-title">联系方式</div>
-      <div class="profile-box">
-        <div class="profile-row"><span class="profile-label">手机号<span class="req-star">*</span></span><input id="p-phone" class="profile-input red-mask" type="text" value="182****6161" /><button id="btn-edit-phone" class="phone-edit-btn" type="button">修改手机号</button></div>
-        <div class="profile-row"><span class="profile-label">QQ<span class="req-star">*</span></span><input id="p-qq" class="profile-input red-mask" type="text" value="***********" /></div>
-        <div class="profile-row"><span class="profile-label">微信号/其它第三方账号</span><input id="p-wechat" class="profile-input red-mask" type="text" value="***********" /></div>
-      </div>
-
-      <div class="profile-sec-title">家庭住址<span class="req-star">*</span></div>
-      <div class="profile-box" style="padding:10px 0">
-        <div class="profile-row" style="padding-top:4px;padding-bottom:8px" id="toggle-same-addr"><span id="same-addr-text" style="font-size:13px;color:#888">⊘ 是否与入学前户籍地址一致</span></div>
-        <div class="profile-gray-block"><input id="p-home-region" class="profile-input" style="text-align:left" type="text" value="省、市、区" /><span class="login-set-arrow">›</span></div>
-        <div style="padding:0 14px"><input id="p-home-detail" class="profile-gray-input" type="text" value="***********" /></div>
-      </div>
-
-      <div class="profile-submit-wrap"><button id="btn-save-profile" class="profile-submit-btn" type="button">下一步</button></div>
-    </section>
-
-    <!-- 灵活还款签约 -->
-    <section id="page-flex-repay" class="page subpage list-page">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-profile-edit">‹</span><span>灵活还款签约</span></div>
-      <div class="list-card-group">
-        <div class="list-card-item" id="toggle-flex-sign"><span>灵活还款是否签约</span><span id="flex-sign-status" style="color:#555">未签约</span></div>
-      </div>
-    </section>
-
-    <!-- 资助中心查询 -->
-    <section id="page-center-query" class="page subpage center-empty-page">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-mine">‹</span><span>资助中心查询</span></div>
-      <div class="center-empty-box">暂无数据</div>
-    </section>
-
-    <!-- 常见问题 -->
-    <section id="page-faq" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-mine">‹</span><span>常见问题</span></div>
-      <div class="faq-body">
-        <h3>一、贷款申请相关问题</h3>
-        <h4>1.申请时间</h4><p>助学贷款申请时间一般在每年7月-9月，各地具体时间不同，可咨询当地县级资助管理部门确认。</p>
-        <h4>2.满足什么条件能办理助学贷款</h4><p>1.具有中华人民共和国国籍；2.诚实守信，遵纪守法；3.被正式录取的全日制新生或高校在读学生；4.学生本人入学前户籍及共同借款人户籍均在本县（市、区）；5.家庭经济困难；6.当年没有获得其他助学贷款。</p>
-        <h4>3.贷款金额</h4><p>全日制普通本专科生每生每学年不超过<span class="faq-num-red">20000元</span>，全日制研究生每生每学年不超过<span class="faq-num-red">25000元</span>，不低于1000元。</p>
-        <h4>4.贷款期限</h4><p>最长贷款期限为剩余学制加15年确定，最短不少于5年，最长不超过22年，含还本宽限期5年。</p>
-        <h4>5. 贷款利率</h4><p>执行同期五年以上LPR-70个基点（LPR5Y-0.7%），每年12月21日调整一次。</p>
-        <h4>6.首次贷款流程：</h4><p>登录学生在线系统（https://sls.cdb.com.cn）或本APP填写申请信息并导出申请表，携带身份证、录取通知书/学生证及共同借款人材料前往县级资助中心办理。</p>
-        <h4>7.续贷流程：</h4><p>支持现场办理与远程办理（需当地县级资助管理部门开通远程受理功能）。</p>
-        <h3>二、贷款发放</h3><p>审批通过后一般于12月前陆续通过代理结算机构账户发放至高校，剩余结余可按提示实名认证后提取。</p>
-        <h3>三、还款</h3>
-        <h4>1.自付本息还款时间</h4><p>就读期间利息由财政补贴，毕业当年12月起按合同约定自行偿还本息。</p>
-        <h4>2.正常还款</h4><p>等额本金偿还，每年12月20日（最后一年为9月20日）为还款日。</p>
-        <h4>3.灵活还款</h4><p>可通过代理机构APP、银联POS机和云闪付办理随时还款；每日22点半至24点为银行结算时间。</p>
-        <h4>4.逾期还款</h4><p>逾期本金计收罚息，罚息利率为借款利率的130%；不良记录在逾期结清5年后清除。</p>
-        <h4>5.还款结果查询</h4><p>灵活还款等待结算后查询；被动扣款需在还款日期<span class="faq-highlight">下月初</span>查询。</p>
-        <h3>四、毕业确认</h3><p>毕业后升学或升学续贷需在学生在线系统提交毕业确认申请。</p>
-        <h3>五、结清证明</h3><p>合同状态为“已结清”后，可联系资助中心或在系统中导出结清证明。</p>
-        <h3>六、其他</h3>
-        <h4>1.支付宝相关问题</h4><p>可在学生在线系统查询还款账号与初始密码，并保持余额充足、关闭自动转出。</p>
-        <h4>2.代理结算银行相关问题</h4><p>可在合同或系统中查看指定账户编号，并在对应银行App绑定助学贷款账户。</p>
-      </div>
-    </section>
-
-    <!-- 一键换肤 -->
-    <section id="page-skin" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-mine">‹</span><span>一键换肤</span></div>
-      <div class="skin-list">
-        <div class="skin-item" data-skin="blue">
-          <div class="skin-left">
-            <div class="skin-preview">
-              <div class="skin-preview-top blue"><span>1:20 PM</span><span>立即登录</span></div>
-              <div class="skin-preview-cards"><div class="skin-preview-card">✎ 资料完善</div><div class="skin-preview-card">🎓 毕业确认</div></div>
-              <div class="skin-preview-foot">◇ 资助中心查询 ›</div>
-            </div>
-            <div class="skin-name">蓝色</div>
-          </div>
-          <div id="radio-blue" class="skin-radio">✓</div>
-        </div>
-        <div class="skin-item" data-skin="red">
-          <div class="skin-left">
-            <div class="skin-preview">
-              <div class="skin-preview-top red"><span>1:20 PM</span><span>立即登录</span></div>
-              <div class="skin-preview-cards"><div class="skin-preview-card">📄 资料完善</div><div class="skin-preview-card">🎓 毕业确认</div></div>
-              <div class="skin-preview-foot">◇ 资助中心查询 ›</div>
-            </div>
-            <div class="skin-name">默认主题</div>
-          </div>
-          <div id="radio-red" class="skin-radio checked">✓</div>
-        </div>
-      </div>
-      <div class="skin-btn-wrap"><button id="btn-confirm-skin" class="skin-confirm-btn" type="button">确认切换</button></div>
-    </section>
-
-    <!-- 登录设置 -->
-    <section id="page-login-settings" class="page subpage login-set-page">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-mine">‹</span><span>登录设置</span></div>
-      <div class="login-set-group"><div class="login-set-row" data-toast="修改身份证号的登录密码"><span>修改身份证号的登录密码</span><span class="login-set-arrow">›</span></div></div>
-      <div class="login-set-group">
-        <div class="login-set-row" data-switch="fingerprint"><span>使用指纹验证登录</span><button id="sw-fingerprint" class="switch-btn" type="button"></button></div>
-        <div class="login-set-row" data-switch="gesture"><span>使用手势密码登录</span><button id="sw-gesture" class="switch-btn" type="button"></button></div>
-        <div class="login-set-row" data-toast="修改登录手机号"><span>修改登录手机号</span><span class="login-set-arrow">›</span></div>
-      </div>
-      <div class="login-set-group"><div class="login-set-row" data-toast="默认登录方式设置"><span>默认登录方式设置</span><span class="login-set-arrow">›</span></div></div>
-    </section>
-
-    <!-- 贷款相关二级页 -->
     <section id="page-apply-progress" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-loan">‹</span><span>贷款申请进度</span></div>
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>贷款申请进度</span></div>
       <div class="progress-card">
-        <div style="display:flex;justify-content:space-between;margin-bottom:18px"><span style="background:var(--brand-primary);color:#fff;padding:2px 10px;border-radius:12px;font-size:12px">生源地</span><b>2026-2027学年</b><span style="background:var(--brand-soft);color:var(--brand-primary);padding:2px 10px;border-radius:12px;font-size:12px">审核中</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:18px"><span style="background:#c91823;color:#fff;padding:2px 10px;border-radius:12px;font-size:12px">生源地</span><b>2026-2027学年</b><span style="background:#fdeceb;color:#c91823;padding:2px 10px;border-radius:12px;font-size:12px">审核中</span></div>
         <div class="tl-item">在线提交</div><div class="tl-item">已远程受理</div>
-        <div class="tl-item">生成电子合同<div style="color:var(--brand-primary);font-size:13px" data-toast="下载电子合同">下载电子合同</div></div>
-        <div class="tl-item">受理证明已盖章<div style="color:var(--brand-primary);font-size:13px" data-toast="下载受理证明">下载受理证明</div></div>
+        <div class="tl-item">生成电子合同<div style="color:#c91823;font-size:13px" onclick="showToast('下载电子合同')">下载电子合同</div></div>
+        <div class="tl-item">受理证明已盖章<div style="color:#c91823;font-size:13px" onclick="showToast('下载受理证明')">下载受理证明</div></div>
         <div class="tl-item">开行审批中</div><div class="tl-item">审批通过</div><div class="tl-item">已发放</div>
       </div>
     </section>
+
     <section id="page-loan-records" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-loan">‹</span><span>我的贷款</span></div>
-      <div class="progress-card"><b>2026-2027年生源地助学贷款</b><div style="margin-top:8px;color:var(--brand-primary);font-weight:700">¥ 0.00元 | ¥ 5000.00元</div></div>
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>我的贷款</span></div>
+      <div class="progress-card"><b>2026-2027年生源地助学贷款</b><div style="margin-top:8px;color:#c91823;font-weight:700">¥ 0.00元 | ¥ 5000.00元</div></div>
     </section>
     <section id="page-overdue" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-loan">‹</span><span>国家开发银行助学贷款</span></div>
-      <div class="progress-card" style="text-align:center"><div style="color:var(--brand-primary);font-weight:700">账户已逾期</div><div style="font-size:34px;font-weight:700;color:var(--brand-primary);margin:10px 0">¥ 5,000.00</div><div>逾期天数：1 天</div></div>
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>国家开发银行助学贷款</span></div>
+      <div class="progress-card" style="text-align:center"><div style="color:#c91823;font-weight:700">账户已逾期</div><div style="font-size:34px;font-weight:700;color:#c91823;margin:10px 0">¥ 5,000.00</div><div>逾期天数：1 天</div></div>
     </section>
     <section id="page-repay-help" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-loan">‹</span><span>到期还款帮助</span></div>
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>到期还款帮助</span></div>
       <div class="progress-card" style="line-height:1.8;font-size:14px">1. 年底到期本息还款时间：2025年11月10日至12月20日。<br/>2. 可通过云闪付小程序或代理结算机构 APP 还款。</div>
     </section>
     <section id="page-renew-help" class="page subpage">
-      <div class="sub-navbar"><span class="sub-back" data-back="page-loan">‹</span><span>续贷帮助</span></div>
+      <div class="sub-navbar"><span class="sub-back" onclick="goBack('page-loan')">‹</span><span>续贷帮助</span></div>
       <div class="progress-card" style="line-height:1.8;font-size:14px">提供现场办理与线上办理两种方式。</div>
     </section>
 
     <nav id="tab-bar" class="tab-bar">
-      <div class="tab-item active" data-tab="page-home">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
-        <span>首页</span>
-      </div>
-      <div class="tab-item" data-tab="page-loan">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 5l4 5-4 5-4-5 4-5z"/></svg>
-        <span>贷款</span>
-      </div>
-      <div class="tab-item" data-tab="page-mine">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
-        <span>我的</span>
-      </div>
+      <div class="tab-item active" data-target="page-home" onclick="switchTab('page-home')"><span>首页</span></div>
+      <div class="tab-item" data-target="page-loan" onclick="switchTab('page-loan')"><span>贷款</span></div>
+      <div class="tab-item" data-target="page-mine" onclick="switchTab('page-mine')"><span>我的</span></div>
     </nav>
-
-    <div id="policy-modal" class="modal-mask">
-      <div class="modal-box">
-        <div class="modal-head"><span id="modal-title">条款</span><span id="modal-close" style="cursor:pointer">✕</span></div>
-        <div id="modal-body" class="modal-body"></div>
-        <div class="modal-foot"><button id="modal-ok" class="modal-btn">我知道了</button></div>
-      </div>
-    </div>
     <div id="toast" class="toast"></div>
   </div>
 
   <script>
-    const POLICIES = {
-      '用户注册协议': '本协议适用于国家开发银行助学贷款线上服务账号注册、实名核验及基础服务使用规范。',
-      '隐私政策': '我们严格遵守法律法规，仅在办理助学贷款申请、贷后管理及安全风控所需范围内处理个人信息。',
-      '撤销授权': '您可在“系统权限管理”或联系资助中心撤回相关授权，撤回后可能影响部分线上办理功能。',
-      '第三方信息共享清单': '包括代理结算机构（支付宝、招商银行、交通银行、平安银行、银联/云闪付）及高校资助核验接口。',
-      '个人信息收集清单': '包含身份信息、学籍与就学信息、联系方式、共同借款人信息及还款账户信息。'
-    };
-    const PROFILE_FIELDS = ['p-name','p-idcard','p-nation','p-idtype','p-idstart','p-idend','p-hukou','p-ethnic','p-gender','p-marriage','p-job','p-hukou-region','p-hukou-detail','p-phone','p-qq','p-wechat','p-home-region','p-home-detail'];
-    let pendingSkin = localStorage.getItem('cdb_skin') || 'red';
-    let appliedSkin = pendingSkin;
-    let sameAddress = false;
-    let flexSigned = localStorage.getItem('cdb_flex_signed') === '1';
-    let perms = JSON.parse(localStorage.getItem('cdb_perms') || '{"camera":true,"photo":false}');
-
-    function showPage(id, isTab) {
-      const target = document.getElementById(id);
-      if (!target) return;
+    function switchTab(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      target.classList.add('active');
-      document.getElementById('tab-bar').classList.toggle('hidden', !isTab);
-      if (isTab) {
-        document.querySelectorAll('.tab-item').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
-      }
+      document.getElementById(id).classList.add('active');
+      document.getElementById('tab-bar').classList.remove('hidden');
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.toggle('active', t.dataset.target === id));
       window.scrollTo(0, 0);
     }
-
-    function applySkin(skin) {
-      document.getElementById('app-shell').classList.toggle('theme-blue', skin === 'blue');
-      document.getElementById('radio-blue').classList.toggle('checked', skin === 'blue');
-      document.getElementById('radio-red').classList.toggle('checked', skin === 'red');
+    function openSubpage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById('tab-bar').classList.add('hidden');
+      window.scrollTo(0, 0);
     }
-    function renderPermissions() {
-      const cam = document.getElementById('perm-camera-text');
-      const pho = document.getElementById('perm-photo-text');
-      cam.textContent = perms.camera ? '已允许' : '未允许';
-      cam.className = 'perm-status ' + (perms.camera ? 'allowed' : 'denied');
-      pho.textContent = perms.photo ? '已允许' : '未允许';
-      pho.className = 'perm-status ' + (perms.photo ? 'allowed' : 'denied');
-    }
-    function renderFlexSign() {
-      const el = document.getElementById('flex-sign-status');
-      el.textContent = flexSigned ? '已签约' : '未签约';
-      el.style.color = flexSigned ? 'var(--brand-primary)' : '#555';
-    }
-    function saveProfileDraft() {
-      const data = {};
-      PROFILE_FIELDS.forEach(id => { data[id] = document.getElementById(id).value; });
-      localStorage.setItem('cdb_profile_draft', JSON.stringify(data));
-    }
-    function loadProfileDraft() {
-      const raw = localStorage.getItem('cdb_profile_draft');
-      if (!raw) return;
-      try {
-        const data = JSON.parse(raw);
-        PROFILE_FIELDS.forEach(id => { if (data[id] !== undefined) document.getElementById(id).value = data[id]; });
-      } catch (_) {}
-    }
-
-    let toastTimer = null;
+    function goBack(id) { switchTab(id || 'page-loan'); }
+    let timer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.style.display = 'block';
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.style.display = 'none', 1500);
+      clearTimeout(timer); timer = setTimeout(() => el.style.display = 'none', 1800);
     }
-
-    document.addEventListener('click', (e) => {
-      const tabEl = e.target.closest('[data-tab]');
-      if (tabEl) { showPage(tabEl.dataset.tab, true); return; }
-
-      const navEl = e.target.closest('[data-nav]');
-      if (navEl) {
-        if (navEl.dataset.nav === 'page-skin') { pendingSkin = appliedSkin; applySkin(appliedSkin); }
-        showPage(navEl.dataset.nav, false);
-        return;
-      }
-
-      const backEl = e.target.closest('[data-back]');
-      if (backEl) {
-        const backTarget = backEl.dataset.back;
-        showPage(backTarget, backTarget === 'page-home' || backTarget === 'page-loan' || backTarget === 'page-mine');
-        return;
-      }
-
-      const policyEl = e.target.closest('[data-policy]');
-      if (policyEl) {
-        const title = policyEl.dataset.policy;
-        document.getElementById('modal-title').textContent = title;
-        document.getElementById('modal-body').textContent = POLICIES[title] || '';
-        document.getElementById('policy-modal').classList.add('show');
-        return;
-      }
-
-      const permEl = e.target.closest('[data-perm]');
-      if (permEl) {
-        const key = permEl.dataset.perm;
-        perms[key] = !perms[key];
-        localStorage.setItem('cdb_perms', JSON.stringify(perms));
-        renderPermissions();
-        showToast(perms[key] ? '已允许权限' : '已设为未允许');
-        return;
-      }
-
-      const skinEl = e.target.closest('[data-skin]');
-      if (skinEl) { pendingSkin = skinEl.dataset.skin; applySkin(pendingSkin); return; }
-
-      const swEl = e.target.closest('[data-switch]');
-      if (swEl) {
-        const key = swEl.dataset.switch;
-        const btn = document.getElementById('sw-' + key);
-        const next = !btn.classList.contains('on');
-        btn.classList.toggle('on', next);
-        showToast((key === 'fingerprint' ? '指纹验证登录' : '手势密码登录') + (next ? '已开启' : '已关闭'));
-        return;
-      }
-
-      const toastEl = e.target.closest('[data-toast]');
-      if (toastEl) { showToast(toastEl.dataset.toast); }
-    });
-
-    document.getElementById('btn-confirm-skin').addEventListener('click', () => {
-      appliedSkin = pendingSkin;
-      localStorage.setItem('cdb_skin', appliedSkin);
-      applySkin(appliedSkin);
-      showToast(appliedSkin === 'blue' ? '已切换为蓝色主题' : '已切换为默认主题');
-    });
-    document.getElementById('sw-full-data').addEventListener('click', () => {
-      const sw = document.getElementById('sw-full-data');
-      const on = !sw.classList.contains('on');
-      sw.classList.toggle('on', on);
-      showToast(on ? '已开启完整数据显示，可直接编辑' : '已恢复脱敏显示');
-    });
-    document.getElementById('btn-edit-phone').addEventListener('click', () => {
-      const input = document.getElementById('p-phone');
-      const next = prompt('请输入新的手机号', input.value);
-      if (next !== null && next.trim()) { input.value = next.trim(); saveProfileDraft(); showToast('手机号已更新'); }
-    });
-    document.getElementById('toggle-same-addr').addEventListener('click', () => {
-      sameAddress = !sameAddress;
-      document.getElementById('same-addr-text').textContent = (sameAddress ? '✓ ' : '⊘ ') + '是否与入学前户籍地址一致';
-      if (sameAddress) {
-        document.getElementById('p-home-region').value = document.getElementById('p-hukou-region').value;
-        document.getElementById('p-home-detail').value = document.getElementById('p-hukou-detail').value;
-        saveProfileDraft();
-      }
-    });
-    document.getElementById('btn-save-profile').addEventListener('click', () => {
-      saveProfileDraft();
-      const nameVal = document.getElementById('p-name').value.trim();
-      if (nameVal) document.getElementById('mine-greeting').textContent = '你好,' + nameVal + '!';
-      showToast('个人信息已保存');
-    });
-    document.getElementById('toggle-flex-sign').addEventListener('click', () => {
-      flexSigned = !flexSigned;
-      localStorage.setItem('cdb_flex_signed', flexSigned ? '1' : '0');
-      renderFlexSign();
-      showToast(flexSigned ? '已切换为已签约' : '已切换为未签约');
-    });
-    document.getElementById('modal-close').addEventListener('click', () => document.getElementById('policy-modal').classList.remove('show'));
-    document.getElementById('modal-ok').addEventListener('click', () => document.getElementById('policy-modal').classList.remove('show'));
-    document.getElementById('policy-modal').addEventListener('click', (e) => { if (e.target.id === 'policy-modal') e.currentTarget.classList.remove('show'); });
-    PROFILE_FIELDS.forEach(id => document.getElementById(id).addEventListener('input', saveProfileDraft));
-
-    applySkin(appliedSkin);
-    renderPermissions();
-    loadProfileDraft();
-    renderFlexSign();
   </script>
 </body>
 </html>
